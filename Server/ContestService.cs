@@ -136,6 +136,7 @@ public sealed class ContestService(
         }
 
         ValidatePrizes();
+        ValidateGoals();
         try { kits.Load(_modPath); kits.Lockdown(); }
         catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Grand Prize setup failed, monthly kit is off: {ex.Message}"); }
         return _cfg.Enabled;
@@ -173,6 +174,118 @@ public sealed class ContestService(
                 logger.Warning($"[GoobsGauntlet] Contest '{c.Id}' uses prize pool '{c.PrizePool}' which does not exist, falling back to 'default'.");
 
         logger.Info($"[GoobsGauntlet] Prize pools ready: {string.Join(", ", _cfg.PrizePools.Select(p => $"{p.Key} ({p.Value.Winner.Sum(t => t.Prizes.Count)} winner / {p.Value.RunnerUp.Sum(t => t.Prizes.Count)} runner-up prizes)"))}; {_cfg.ItemLists.Count} item lists, {_cfg.ItemLists.Sum(l => l.Value.Count)} items.");
+    }
+
+    // ---------------------------------------------------------------- community goals
+
+    private bool GoalsOn => _cfg.CommunityGoals.Enabled;
+
+    private static bool Summable(ContestDef c) =>
+        !c.LowerIsBetter && (!c.Type.Equals("raid", StringComparison.OrdinalIgnoreCase) || c.Metric.Equals("pacifist", StringComparison.OrdinalIgnoreCase));
+
+    private GoalDef? GoalFor(ContestDef c) =>
+        GoalsOn ? _cfg.CommunityGoals.Goals.FirstOrDefault(g => g.ContestId == c.Id && g.Tiers.Count > 0) : null;
+
+    private void ValidateGoals()
+    {
+        var cg = _cfg.CommunityGoals;
+        if (!cg.Enabled) return;
+        if (!new[] { "skip", "clamp" }.Contains(_cfg.OverCap.ToLowerInvariant()))
+            logger.Warning($"[GoobsGauntlet] OverCap '{_cfg.OverCap}' is not 'skip' or 'clamp', using 'skip'.");
+
+        cg.Goals.RemoveAll(g =>
+        {
+            var c = _cfg.Contests.FirstOrDefault(x => x.Id == g.ContestId);
+            if (c == null) { logger.Warning($"[GoobsGauntlet] Community goal for unknown contest '{g.ContestId}' ignored."); return true; }
+            if (!Summable(c)) { logger.Warning($"[GoobsGauntlet] Community goal for '{c.Id}' ignored: that contest can't be added up across players (best-of or fastest-time)."); return true; }
+            g.Tiers.RemoveAll(t =>
+            {
+                var p = t.Prize;
+                var bad = t.Target < 1 || (p.Items.Count == 0 && p.Picks.Count == 0)
+                    || p.Items.Any(i => !ItemExists(i.Tpl) || i.Count < 1)
+                    || p.Picks.Any(k => k.Picks < 1 || !_cfg.ItemLists.TryGetValue(k.List, out var l) || l.Count == 0);
+                if (bad) logger.Warning($"[GoobsGauntlet] Community goal '{g.ContestId}' tier '{t.Name}' has a bad target or prize and was ignored.");
+                return bad;
+            });
+            g.Tiers = g.Tiers.OrderBy(t => t.Target).ToList();
+            return g.Tiers.Count == 0;
+        });
+        logger.Info($"[GoobsGauntlet] Community goals ON for: {string.Join(", ", cg.Goals.Select(g => g.ContestId))}. Leaderboard prizes {(cg.LeaderboardPrizes ? "still rolled" : "OFF for those contests")}.");
+    }
+
+    private string GoalPrizeLabel(Prize p)
+    {
+        var fixedText = p.Items.Count > 0 ? PrizeText(new Prize { Items = p.Items }, p.Items) : "";
+        if (!string.IsNullOrWhiteSpace(p.Name)) return p.Name;
+        return p.Picks.Count == 0 ? fixedText : string.IsNullOrEmpty(fixedText) ? "mystery loot" : fixedText + " + mystery loot";
+    }
+
+    private static string Bar(double frac)
+    {
+        var n = (int)Math.Round(Math.Clamp(frac, 0, 1) * 10);
+        return new string('▰', n) + new string('▱', 10 - n);
+    }
+
+    /// <summary>Pays every reached tier to everyone who contributed. Returns the Discord text for that goal.</summary>
+    private string PayGoal(GoalDef g, ContestDef c, List<Row> rows)
+    {
+        var cg = _cfg.CommunityGoals;
+        var who = rows.Where(r => r.Score >= Math.Max(1, cg.MinContribution)).ToList();
+        var total = rows.Sum(r => r.Score);
+        var reached = g.Tiers.Where(t => total >= t.Target).ToList();
+        var lines = new List<string> { $"🤝 **Server goal**: {total:N0} {Units(c, total)} from {who.Count} player{(who.Count == 1 ? "" : "s")}" };
+        foreach (var t in g.Tiers)
+        {
+            if (!reached.Contains(t)) { lines.Add($"❌ {t.Name} ({t.Target:N0}) - missed"); continue; }
+            var sent = 0;
+            foreach (var r in who)
+            {
+                var drawn = Resolve(t.Prize);
+                var prizeText = string.IsNullOrWhiteSpace(t.Prize.Name) ? PrizeText(t.Prize, drawn) : t.Prize.Name;
+                if (SendGoalPrize(r, c, t, total, drawn, prizeText)) sent++;
+            }
+            lines.Add($"✅ {t.Name} ({t.Target:N0}) -> 🎁 {GoalPrizeLabel(t.Prize)}{(_cfg.DryRun ? " _(dry run)_" : sent == who.Count ? "" : " _(some mail failed, see server log)_")}");
+            logger.Info($"[GoobsGauntlet] Community goal {c.Title}: {t.Name} reached ({total}/{t.Target}), {who.Count} contributor(s){(_cfg.DryRun ? " [dry run, not mailed]" : $", {sent} mailed")}");
+        }
+        if (reached.Count == 0) logger.Info($"[GoobsGauntlet] Community goal {c.Title}: no tier reached ({total}/{g.Tiers[0].Target}).");
+        return string.Join("\n", lines);
+    }
+
+    private bool SendGoalPrize(Row row, ContestDef c, GoalTier t, long total, List<PrizeItem> drawn, string prizeText)
+    {
+        if (_cfg.DryRun) return false;
+        try
+        {
+            var items = BuildItems(drawn);
+            var text = _cfg.CommunityGoals.Message.Replace("{name}", row.Name).Replace("{contest}", c.Title).Replace("{tier}", t.Name)
+                .Replace("{total}", total.ToString("N0")).Replace("{unit}", Units(c, total)).Replace("{prize}", prizeText);
+            text = MailSafe(text);
+            mail.SendSystemMessageToPlayer(new MongoId(row.ProfileId), text, items,
+                (long)TimeSpan.FromDays(Math.Max(1, _cfg.MailDaysToClaim)).TotalSeconds, new List<ProfileChangeEvent>());
+            return true;
+        }
+        catch (Exception ex)
+        {
+            logger.Error($"[GoobsGauntlet] Could not mail the community goal prize to {row.Name}: {ex.Message}");
+            return false;
+        }
+    }
+
+    private string GoalProgress(GoalDef g, ContestDef c, List<Row> rows)
+    {
+        var total = rows.Sum(r => r.Score);
+        var next = g.Tiers.FirstOrDefault(t => total < t.Target);
+        var lines = new List<string>();
+        var prev = 0L;
+        foreach (var t in g.Tiers)
+        {
+            if (total >= t.Target) lines.Add($"✅ **{t.Name}** ({t.Target:N0}) - {GoalPrizeLabel(t.Prize)}");
+            else if (t == next) lines.Add($"{Bar((double)(total - prev) / (t.Target - prev))} **{t.Name}** ({total:N0} / {t.Target:N0}) - {GoalPrizeLabel(t.Prize)}");
+            else lines.Add($"🔒 **{t.Name}** ({t.Target:N0}) - {GoalPrizeLabel(t.Prize)}");
+            if (total >= t.Target) prev = t.Target; else if (t == next) prev = t.Target;
+        }
+        var contributors = rows.Count(r => r.Score >= Math.Max(1, _cfg.CommunityGoals.MinContribution));
+        return $"**{total:N0}** {Units(c, total)} so far from {contributors} player{(contributors == 1 ? "" : "s")}. Everyone who contributes shares every tier we reach.\n{string.Join("\n", lines)}";
     }
 
     /// <summary>Turns a prize into the concrete items to give: the fixed ones plus fresh random draws.</summary>
@@ -453,6 +566,8 @@ public sealed class ContestService(
         return c.ScoreDivisor > 1 ? (long)(raw / c.ScoreDivisor) : (long)raw;
     }
 
+    private readonly HashSet<string> _capLogged = new();
+
     private List<Row> Standings(Dictionary<MongoId, SPTarkov.Server.Core.Models.Eft.Profile.SptProfile> profiles, ContestDef c)
     {
         var rows = new List<Row>();
@@ -462,7 +577,16 @@ public sealed class ContestService(
             if (!IsEligible(prof, out var name)) continue;
             if (!_state.Baselines.TryGetValue(key, out var bl) || !bl.TryGetValue(c.Id, out var b)) continue;
             var delta = ReadScore(key, prof, c) - b;
-            if (delta > 0) rows.Add(new Row(key, name, delta));
+            if (delta <= 0) continue;
+            if (c.MaxScore > 0 && !c.LowerIsBetter && delta > c.MaxScore)
+            {
+                var clamp = _cfg.OverCap.Equals("clamp", StringComparison.OrdinalIgnoreCase);
+                if (_capLogged.Add(key + "|" + c.Id + "|" + _state.WeekStartLocal))
+                    logger.Warning($"[GoobsGauntlet] Over the cap: {name} has {delta:N0} {Units(c, delta)} in {c.Title} (cap {c.MaxScore:N0}). {(clamp ? "Counted as the cap." : "Ignored in this contest this week.")}");
+                if (!clamp) continue;
+                delta = c.MaxScore;
+            }
+            rows.Add(new Row(key, name, delta));
         }
         return (c.LowerIsBetter ? rows.OrderBy(r => r.Score) : rows.OrderByDescending(r => r.Score))
             .ThenBy(r => r.Name, StringComparer.OrdinalIgnoreCase).ToList();
@@ -477,8 +601,24 @@ public sealed class ContestService(
         foreach (var c in ActiveContests())
         {
             var lines = new List<string>();
-            var rows = Standings(profiles, c).Where(r => r.Score >= c.MinScore).ToList();
-            if (rows.Count == 0) lines.Add("_Nobody scored. The prize pool stays in the vault._");
+            var all = Standings(profiles, c);
+            var rows = all.Where(r => r.Score >= c.MinScore).ToList();
+            var goal = GoalFor(c);
+            var goalOnly = goal != null && !_cfg.CommunityGoals.LeaderboardPrizes;
+            string? goalText = null;
+            if (goal != null)
+            {
+                try { goalText = PayGoal(goal, c, all); }
+                catch (Exception ex) { logger.Error($"[GoobsGauntlet] Community goal for {c.Title} failed: {ex.Message}"); }
+            }
+            if (goalOnly)
+            {
+                // goal-only contest: show the top contributors, roll nothing for them
+                lines.Add("**Top contributors**");
+                for (var k = 0; k < Math.Min(3, all.Count); k++)
+                    lines.Add($"{Medal(k)} {Esc(all[k].Name)} - {all[k].Score:N0} {Units(c, all[k].Score)}");
+            }
+            else if (rows.Count == 0) lines.Add("_Nobody scored. The prize pool stays in the vault._");
             else
             {
                 var winner = rows[0];
@@ -500,10 +640,12 @@ public sealed class ContestService(
                     var drawn = Resolve(rolled);
                     var prizeText = PrizeText(rolled, drawn);
                     var sent = SendPrize(row, c, place, drawn, prizeText);
-                    lines.Add($"{medal} **{Esc(row.Name)}** - {row.Score:N0} {Units(c, row.Score)} -> 🎁 **{tier.Name}**: {prizeText}{(sent ? "" : _cfg.DryRun ? " _(dry run)_" : " _(mail failed, see server log)_")}");
+                    lines.Add($"{medal} **{Esc(row.Name)}** - {row.Score:N0} {Units(c, row.Score)}");
+                    lines.Add($"> 🎁 **{tier.Name}**: {prizeText}{(sent ? "" : _cfg.DryRun ? " _(dry run)_" : " _(mail failed, see server log)_")}");
                     logger.Info($"[GoobsGauntlet] {c.Title} #{place}: {row.Name} ({row.Score}) rolled {tier.Name}: {prizeText}{(sent ? "" : _cfg.DryRun ? " [dry run, not mailed]" : " [MAIL FAILED]")}");
                 }
             }
+            if (goalText != null) lines.Add("\n" + goalText);
             fields.Add(new FieldDto { Name = $"{c.Emoji} {c.Title}", Value = Trunc($"{c.Description}\n{string.Join("\n", lines)}", 1024) });
         }
 
@@ -555,6 +697,7 @@ public sealed class ContestService(
             var template = place == 1 ? _cfg.WinnerMessage : _cfg.RunnerUpMessage;
             var text = template.Replace("{name}", row.Name).Replace("{contest}", c.Title).Replace("{place}", place.ToString())
                 .Replace("{score}", row.Score.ToString()).Replace("{unit}", Units(c, row.Score)).Replace("{prize}", prizeText);
+            text = MailSafe(text);
             mail.SendSystemMessageToPlayer(new MongoId(row.ProfileId), text, items,
                 (long)TimeSpan.FromDays(Math.Max(1, _cfg.MailDaysToClaim)).TotalSeconds, new List<ProfileChangeEvent>());
             return true;
@@ -637,6 +780,7 @@ public sealed class ContestService(
                         var items = kits.Build(kit);
                         var text = g.Message.Replace("{name}", rec.Name).Replace("{month}", monthLabel)
                             .Replace("{place}", place.ToString()).Replace("{points}", rec.Points.ToString());
+                        text = MailSafe(text);
                         mail.SendSystemMessageToPlayer(new MongoId(pid), text, items,
                             (long)TimeSpan.FromDays(Math.Max(1, _cfg.MailDaysToClaim)).TotalSeconds, new List<ProfileChangeEvent>());
                         sent = true;
@@ -655,6 +799,9 @@ public sealed class ContestService(
         // a dry run keeps the tally so you can test again; a real payout starts the next month from zero
         if (!_cfg.DryRun) _state.Month.Clear();
     }
+
+    /// <summary>The game turns "#1" in mail into a clickable hashtag and shows raw color tags, so # becomes "No. ".</summary>
+    private static string MailSafe(string t) => t.Replace("#", "No. ");
 
     private static MongoId NewId() => new(Convert.ToHexString(RandomNumberGenerator.GetBytes(12)).ToLowerInvariant());
 
@@ -688,6 +835,9 @@ public sealed class ContestService(
                 ? "_No scores yet. Go get 'em!_"
                 : string.Join("\n", rows.Select((r, i) => $"{Medal(i)} **{Esc(r.Name)}** - {r.Score:N0} {Units(c, r.Score)}"));
             fields.Add(new { name = $"{c.Emoji} {c.Title}", value = Trunc($"{c.Description}\n{value}", 1024), inline = false });
+            var goal = GoalFor(c);
+            if (goal != null)
+                fields.Add(new { name = $"🤝 Server Goal: {c.Title}", value = Trunc(GoalProgress(goal, c, Standings(profiles, c)), 1024), inline = false });
         }
         if (kits.Config.Enabled && kits.Config.Kits.Count > 0)
         {

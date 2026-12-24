@@ -29,6 +29,9 @@ public sealed class ContestDef
     public bool LowerIsBetter { get; set; } = false;
     /// <summary>"fastextract" ignores raids shorter than this, so a 10 second glitch extract can't win.</summary>
     public int MinRaidSeconds { get; set; } = 120;
+    /// <summary>Fair-play cap: the most one player can plausibly score in this contest in a week. 0 = no cap.
+    /// What happens above it is decided by ContestConfig.OverCap. Applies to every contest type (for "raid" contests it caps the metric, e.g. metres or kills).</summary>
+    public long MaxScore { get; set; } = 0;
     public bool Enabled { get; set; } = true;
 }
 
@@ -77,6 +80,76 @@ public sealed class PrizePool
     public List<PrizeTier> RunnerUp { get; set; } = new();
 }
 
+/// <summary>One step of a community goal: when the whole server together reaches Target, every contributor gets Prize.</summary>
+public sealed class GoalTier
+{
+    public string Name { get; set; } = "Bronze";
+    public long Target { get; set; } = 100;
+    public Prize Prize { get; set; } = new();
+}
+
+/// <summary>A server-wide target for one contest. Only runs in weeks where that contest is picked.</summary>
+public sealed class GoalDef
+{
+    public string ContestId { get; set; } = "";
+    public List<GoalTier> Tiers { get; set; } = new();
+}
+
+/// <summary>Co-op mode: instead of (or next to) ranking players against each other, the whole server works toward shared targets.</summary>
+public sealed class CommunityGoalsConfig
+{
+    /// <summary>Off by default so existing setups behave exactly as before.</summary>
+    public bool Enabled { get; set; } = false;
+
+    /// <summary>true = the normal 1st/2nd/3rd prizes still get rolled for contests that have a goal. false = those contests are goal-only
+    /// (the board still shows who contributed most, but nobody is ranked for prizes, and those contests earn no Grand Prize points).</summary>
+    public bool LeaderboardPrizes { get; set; } = true;
+
+    /// <summary>A player must have scored at least this much in the contest to share in the goal rewards.</summary>
+    public long MinContribution { get; set; } = 1;
+
+    public string Message { get; set; } =
+        "The server did it, {name}! Together we hit the {tier} goal for {contest} ({total} {unit}). Your share: {prize}. Thanks for pulling your weight!";
+
+    public List<GoalDef> Goals { get; set; } = DefaultGoals();
+
+    private static GoalTier T(string name, long target, params (string tpl, int count)[] items) => new()
+    {
+        Name = name, Target = target,
+        Prize = new Prize { Items = items.Select(i => new PrizeItem { Tpl = i.tpl, Count = i.count }).ToList() }
+    };
+
+    private const string Roubles = "5449016a4bdc2d6f028b456f";
+    private const string Dollars = "5696686a4bdc2da3298b456a";
+    private const string GpCoin = "5d235b4d86f7742e017bc88a";
+    private const string Salewa = "544fb45d4bdc2dee738b4568";
+    private const string Ifak = "590c678286f77426c9660122";
+
+    private static GoalDef G(string id, long a, long b, long c) => new()
+    {
+        ContestId = id,
+        Tiers = new()
+        {
+            T("Bronze", a, (Roubles, 40000), (Ifak, 1)),
+            T("Silver", b, (Roubles, 120000), (Dollars, 200), (Salewa, 1)),
+            T("Gold", c, (Roubles, 300000), (Dollars, 500), (GpCoin, 2)),
+        }
+    };
+
+    // Targets are tuned for a handful of friends. Change them to suit your server.
+    public static List<GoalDef> DefaultGoals() => new()
+    {
+        G("kills", 150, 400, 800),
+        G("pmckills", 20, 50, 100),
+        G("scavkills", 100, 250, 500),
+        G("bosskills", 5, 12, 25),
+        G("headshots", 40, 100, 200),
+        G("extracts", 15, 40, 80),
+        G("xp", 100000, 300000, 600000),
+        G("richextract", 5000000, 15000000, 40000000),
+    };
+}
+
 public sealed class ContestConfig
 {
     public bool Enabled { get; set; } = true;
@@ -106,6 +179,13 @@ public sealed class ContestConfig
     public int HallOfFameSize { get; set; } = 10;
 
     public int MailDaysToClaim { get; set; } = 30;
+
+    /// <summary>What to do with a score above a contest's MaxScore: "skip" = ignore that player's score in that contest this week (logged in the server log),
+    /// "clamp" = count it as exactly MaxScore. Only matters for contests with a MaxScore.</summary>
+    public string OverCap { get; set; } = "skip";
+
+    /// <summary>Co-op server-wide goals. Off by default.</summary>
+    public CommunityGoalsConfig CommunityGoals { get; set; } = new();
 
     /// <summary>Profile nicknames that never take part (case-insensitive).</summary>
     public List<string> ExcludeNicknames { get; set; } = new();

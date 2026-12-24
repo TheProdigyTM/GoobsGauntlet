@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+- New: score caps. Give a contest a `MaxScore` and a player above it is ignored (`OverCap: "skip"`, default) or counted as the cap (`"clamp"`). Logged once per week. Off until you set a cap.
+- New: community goals (co-op mode). Server-wide targets with Bronze/Silver/Gold tiers; every contributor gets every reached tier by mail. Progress bar on the Discord board. Off by default: `"CommunityGoals": { "Enabled": true }`.
+- Goal-only contests are possible with `LeaderboardPrizes: false`.
+- Fix: "#1" in prize mails showed up as raw color/link tags in game. A # in mail text now reads "No. ".
+- Existing configs keep working unchanged.
+
 ## 1.1.0
 - New: monthly Grand Prize. Weekly 1st/2nd/3rd earn points (3/2/1), and at the end of the month the top 3 each get one prize kit by mail.
 - Kits are tiered and fully configurable in `config/grandprize.json` (created on first start). Defaults use the Grizzly Mk5 pistol and R61 Fatman suit mods as an example: 1st gets the full set, 2nd a good gun, 3rd a basic gun.

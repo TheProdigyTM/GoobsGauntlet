@@ -44,6 +44,8 @@ They are created the first time the mod runs. The mod only touches Discord when 
 - `ContestsPerWeek`, `LeaderboardSize`, `RunnerUpPlaces` (places 2..N get the consolation roll), `HistoryEntries`, `HallOfFameSize`.
 - `ExcludeNicknames`: profiles that never take part (test profiles, admins).
 - `WinnerMessage` / `RunnerUpMessage`: the in-game mail text.
+- `OverCap`: what happens to a score above a contest's `MaxScore` (see "Fair play" below). `skip` (default) or `clamp`.
+- `CommunityGoals`: the co-op mode (see "Community goals" below). Off by default.
 - `Contests`: the list the server picks from. `Type` is `counter` (growth of a profile counter, named by `CounterKeys`), `xp` (XP gained), `value` (the Rich Extract rule) or `raid` (one raid at a time, picked by `Metric`: `longestshot`, `rampage`, `fastextract` with `LowerIsBetter` true and `MinRaidSeconds`, or `pacifist`).
   Optional `ScoreDivisor` divides a counter before scoring (60 turns seconds into minutes, used by Longest Survivor). `UnitSingular` is the wording for a score of exactly 1.
 - `PrizePools`: named pools, each with a `Winner` list (1st place) and a `RunnerUp` list (places 2..N). A tier is picked by `Weight` (its chance), then a random prize inside the tier.
@@ -93,6 +95,33 @@ All kits are plain lists in the config, so you can swap in any items you like.
 * Test it: with `DryRun` on, create an empty `grandprize-now.txt` in the mod folder. The next tick shows the payout in Discord and the log, nothing is mailed and the tally is kept.
   With `DryRun` off, the same file really mails the kits and starts the month over.
 * Turn off the Commando give command in SPT's `core.json` before going live, or anyone can spawn the kit.
+
+## Fair play: score caps (v1.2.0)
+Weekly contests count how much a profile's counters grew, so the mod cannot tell honest play from `give me 5000 kills` cheats. Caps are the cheap guard:
+give a contest a `MaxScore` (the most one player could plausibly do in a week on your server) and anything above it is dealt with by `OverCap`:
+- `"skip"` (default): that player's score in that contest is ignored this week. They stay in everything else.
+- `"clamp"`: the score counts as exactly `MaxScore`, so a capped player ties at the top instead of vanishing.
+
+Either way the server log says who went over, once per week, for example `Over the cap: Name has 5,000 kills in Most Kills (cap 1,500). Ignored in this contest this week.`
+`MaxScore` is `0` (no cap) by default, so nothing changes until you set it. Add it to any contest in `config.json`, for example `"MaxScore": 1500`.
+Rough starting points for a small friend server, tune to taste: kills 1500, PMC kills 300, Scav kills 800, boss kills 100, headshots 600, extracts 120, XP 2,000,000.
+Caps do not apply to fastest-time contests.
+
+## Community goals (v1.2.0)
+Some groups would rather work together than race each other. Turn on `CommunityGoals` and the whole server shares targets:
+
+```json
+"CommunityGoals": { "Enabled": true }
+```
+
+That is enough, the defaults ship with goals for kills, PMC kills, Scav kills, boss kills, headshots, extracts, XP and Rich Extract.
+- Each goal belongs to one contest and only runs in weeks where that contest is picked. It has tiers (Bronze, Silver, Gold by default), each with a `Target` and a `Prize`.
+- The server total is every player's score added together (caps still apply per player). When the week ends, **every reached tier is mailed to every player who contributed** at least `MinContribution`.
+- Discord shows a "Server Goal" box (live board) and a "Server goal" block under the contest (results) under the contest with a progress bar toward the next tier, and last week's results show what was reached.
+- `LeaderboardPrizes`: `true` (default) keeps the normal 1st/2nd/3rd rolls as well. `false` makes those contests goal-only: the board still shows top contributors but nobody is ranked for prizes (and those contests earn no Grand Prize points).
+- Goals work for counter, XP, value and Rat Award contests. Best-of and fastest-time contests (Longest Shot, Rampage, Speedrunner) can't be added up and are ignored with a warning.
+- `Goals` is a list of `{ "ContestId": "kills", "Tiers": [ { "Name": "Bronze", "Target": 150, "Prize": { ...same Items / Picks as the prize pools... } } ] }`. Set your own to replace the defaults.
+- `Message` is the mail text: `{name}`, `{contest}`, `{tier}`, `{total}`, `{unit}`, `{prize}`.
 
 ## Testing without waiting a week
 Create an empty file named `finish-now.txt` in the mod folder. Within a few minutes the server ends the current week right then,
