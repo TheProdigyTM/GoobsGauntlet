@@ -1,0 +1,4106 @@
+{
+  "Enabled": true,
+  "DryRun": true,
+  "DiscordWebhookUrl": "",
+  "DiscordUsername": "Goob's Gauntlet",
+  "PollMinutes": 5,
+  "ResetDay": "Monday",
+  "ResetHour": 0,
+  "ContestsPerWeek": 2,
+  "LeaderboardSize": 5,
+  "RunnerUpPlaces": 2,
+  "MailDaysToClaim": 30,
+  "ExcludeNicknames": [],
+  "WinnerMessage": "Congrats {name}! You took 1st place in this week's contest: {contest} ({score} {unit}). Here is your prize: {prize}. Nice work!",
+  "RunnerUpMessage": "Nice shooting {name}! You finished #{place} in this week's contest: {contest} ({score} {unit}). Here is a little something: {prize}.",
+  "Contests": [
+    {
+      "Id": "kills",
+      "Title": "Most Kills",
+      "Emoji": "🔫",
+      "Description": "Total kills of anything that moves (and some things that shouldn't).",
+      "Type": "counter",
+      "CounterKeys": [
+        "Kills"
+      ],
+      "Unit": "kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default",
+      "UnitSingular": "kill"
+    },
+    {
+      "Id": "pmckills",
+      "Title": "PMC Hunter",
+      "Emoji": "☠️",
+      "Description": "Most PMC kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledPmc"
+      ],
+      "Unit": "PMC kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "gear",
+      "UnitSingular": "PMC kill"
+    },
+    {
+      "Id": "scavkills",
+      "Title": "Scav Sweeper",
+      "Emoji": "🐀",
+      "Description": "Most Scav kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledSavage"
+      ],
+      "Unit": "Scav kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "hideout",
+      "UnitSingular": "Scav kill"
+    },
+    {
+      "Id": "bosskills",
+      "Title": "Boss Slayer",
+      "Emoji": "👑",
+      "Description": "Most boss kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledBoss"
+      ],
+      "Unit": "boss kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "boss",
+      "UnitSingular": "boss kill"
+    },
+    {
+      "Id": "headshots",
+      "Title": "Headshot Heroes",
+      "Emoji": "🎯",
+      "Description": "Most headshots this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "HeadShots"
+      ],
+      "Unit": "headshots",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "gear",
+      "UnitSingular": "headshot"
+    },
+    {
+      "Id": "extracts",
+      "Title": "Survivor",
+      "Emoji": "🚪",
+      "Description": "Most successful extractions this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "ExitStatus",
+        "Survived"
+      ],
+      "Unit": "extracts",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "hideout",
+      "UnitSingular": "extract"
+    },
+    {
+      "Id": "looter",
+      "Title": "Body Looter",
+      "Emoji": "🎒",
+      "Description": "Most bodies looted this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "BodiesLooted"
+      ],
+      "Unit": "bodies",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "valuables",
+      "UnitSingular": "body"
+    },
+    {
+      "Id": "knife",
+      "Title": "Knife Fight",
+      "Emoji": "🔪",
+      "Description": "Most knife kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithKnife"
+      ],
+      "Unit": "knife kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "gear",
+      "UnitSingular": "knife kill"
+    },
+    {
+      "Id": "traps",
+      "Title": "Tripwire Tactician",
+      "Emoji": "💥",
+      "Description": "Most kills with tripwires and traps this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithTripwires"
+      ],
+      "Unit": "trap kills",
+      "MinScore": 1,
+      "Enabled": false,
+      "PrizePool": "default",
+      "UnitSingular": "trap kill"
+    },
+    {
+      "Id": "richextract",
+      "Title": "Rich Extract",
+      "Emoji": "💰",
+      "Description": "Most roubles of loot carried out alive, anything you didn't bring in (bodies, floors, containers). Die and it all stays in the woods.",
+      "Type": "value",
+      "CounterKeys": [],
+      "Unit": "roubles",
+      "UnitSingular": "rouble",
+      "MinScore": 1000,
+      "Enabled": true,
+      "PrizePool": "valuables"
+    },
+    {
+      "Id": "deathwish",
+      "Title": "Death Wish",
+      "Emoji": "💀",
+      "Description": "Most deaths this week. Dying has never paid so well.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Deaths"
+      ],
+      "Unit": "deaths",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "comfort",
+      "UnitSingular": "death"
+    },
+    {
+      "Id": "raidaddict",
+      "Title": "Raid Addict",
+      "Emoji": "🎮",
+      "Description": "Most raids played this week. Touch grass later.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Sessions"
+      ],
+      "Unit": "raids",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default",
+      "UnitSingular": "raid"
+    },
+    {
+      "Id": "runthrough",
+      "Title": "Run-Through Rookie",
+      "Emoji": "🏃",
+      "Description": "Most run-through exits this week. Fastest way to leave.",
+      "Type": "counter",
+      "CounterKeys": [
+        "ExitStatus",
+        "Runner"
+      ],
+      "Unit": "run-throughs",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default",
+      "UnitSingular": "run-through"
+    },
+    {
+      "Id": "triggerhappy",
+      "Title": "Trigger Happy",
+      "Emoji": "🔫",
+      "Description": "Most rounds fired this week. Ammo is cheap, right?",
+      "Type": "counter",
+      "CounterKeys": [
+        "AmmoUsed"
+      ],
+      "Unit": "rounds",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "ammo",
+      "UnitSingular": "round"
+    },
+    {
+      "Id": "grenadier",
+      "Title": "Grenadier",
+      "Emoji": "🧨",
+      "Description": "Most kills with thrown grenades this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithThrowWeapon"
+      ],
+      "Unit": "grenade kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "grenadier",
+      "UnitSingular": "grenade kill"
+    },
+    {
+      "Id": "shotgunsurgeon",
+      "Title": "Shotgun Surgeon",
+      "Emoji": "🦌",
+      "Description": "Most shotgun kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithShotgun"
+      ],
+      "Unit": "shotgun kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "shotgun",
+      "UnitSingular": "shotgun kill"
+    },
+    {
+      "Id": "spraypray",
+      "Title": "Spray and Pray",
+      "Emoji": "💨",
+      "Description": "Most SMG kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithSmg"
+      ],
+      "Unit": "SMG kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "smg",
+      "UnitSingular": "SMG kill"
+    },
+    {
+      "Id": "sidearm",
+      "Title": "Sidearm Specialist",
+      "Emoji": "🤠",
+      "Description": "Most pistol kills this week. Who needs a rifle?",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithPistol"
+      ],
+      "Unit": "pistol kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "sidearm",
+      "UnitSingular": "pistol kill"
+    },
+    {
+      "Id": "marksman",
+      "Title": "Designated Marksman",
+      "Emoji": "🎯",
+      "Description": "Most marksman rifle kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithMarksmanRifle"
+      ],
+      "Unit": "marksman kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "marksman",
+      "UnitSingular": "marksman kill"
+    },
+    {
+      "Id": "usechunter",
+      "Title": "USEC Hunter",
+      "Emoji": "🦅",
+      "Description": "Most USEC PMC kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledUsec"
+      ],
+      "Unit": "USEC kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "hunter",
+      "UnitSingular": "USEC kill"
+    },
+    {
+      "Id": "bearhunter",
+      "Title": "Bear Hunter",
+      "Emoji": "🐻",
+      "Description": "Most BEAR PMC kills this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledBear"
+      ],
+      "Unit": "BEAR kills",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "hunter",
+      "UnitSingular": "BEAR kill"
+    },
+    {
+      "Id": "glasscannon",
+      "Title": "Glass Cannon",
+      "Emoji": "🦴",
+      "Description": "Most broken bones this week. Mind the ledges.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Fractures"
+      ],
+      "Unit": "fractures",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default",
+      "UnitSingular": "fracture"
+    },
+    {
+      "Id": "xp",
+      "Title": "XP Grind",
+      "Emoji": "⭐",
+      "Description": "Most experience gained this week.",
+      "Type": "xp",
+      "CounterKeys": [],
+      "Unit": "XP",
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default",
+      "UnitSingular": "XP"
+    },
+    {
+      "Id": "longestsurvivor",
+      "Title": "Longest Survivor",
+      "Emoji": "⏳",
+      "Description": "Most minutes spent alive in raid this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "LifeTime",
+        "Pmc"
+      ],
+      "Unit": "minutes",
+      "UnitSingular": "minute",
+      "MinScore": 10,
+      "ScoreDivisor": 60,
+      "Enabled": true,
+      "PrizePool": "default"
+    },
+    {
+      "Id": "longestshot",
+      "Title": "Longest Shot",
+      "Emoji": "🔭",
+      "Description": "The longest single kill of the week, in metres.",
+      "Type": "raid",
+      "Metric": "longestshot",
+      "Unit": "metres",
+      "UnitSingular": "metre",
+      "MinScore": 50,
+      "Enabled": true,
+      "PrizePool": "marksman"
+    },
+    {
+      "Id": "rampage",
+      "Title": "Rampage",
+      "Emoji": "🔥",
+      "Description": "Most kills in a single raid.",
+      "Type": "raid",
+      "Metric": "rampage",
+      "Unit": "kills in one raid",
+      "UnitSingular": "kill in one raid",
+      "MinScore": 5,
+      "Enabled": true,
+      "PrizePool": "hunter"
+    },
+    {
+      "Id": "speedrunner",
+      "Title": "Speedrunner",
+      "Emoji": "⚡",
+      "Description": "Fastest survived raid (raids under 2 minutes don't count).",
+      "Type": "raid",
+      "Metric": "fastextract",
+      "Unit": "seconds",
+      "UnitSingular": "second",
+      "LowerIsBetter": true,
+      "MinRaidSeconds": 120,
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "default"
+    },
+    {
+      "Id": "ratnaward",
+      "Title": "Rat Award",
+      "Emoji": "🐀",
+      "Description": "Most raids survived without a single kill. Quiet. Sneaky. Suspicious.",
+      "Type": "raid",
+      "Metric": "pacifist",
+      "Unit": "ghost raids",
+      "UnitSingular": "ghost raid",
+      "MinRaidSeconds": 120,
+      "MinScore": 1,
+      "Enabled": true,
+      "PrizePool": "comfort"
+    }
+  ],
+  "PrizePools": {
+    "default": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 1,
+                  "CountMax": 2
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 150000
+                },
+                {
+                  "Tpl": "569668774bdc2da2298b4568",
+                  "Count": 500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "medkits",
+                  "Picks": 1,
+                  "Count": 1,
+                  "CountMax": 2
+                },
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 500000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 2,
+                  "Count": 1,
+                  "CountMax": 2
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "569668774bdc2da2298b4568",
+                  "Count": 2000
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "medkits",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 300000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 25
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                },
+                {
+                  "Tpl": "569668774bdc2da2298b4568",
+                  "Count": 2000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 3,
+                  "Count": 1,
+                  "CountMax": 2
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 1500000
+                },
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 2
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 3,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 200
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "569668774bdc2da2298b4568",
+                  "Count": 150
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                },
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 2
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 30000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hideout": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 100000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 3,
+                  "Count": 1,
+                  "CountMax": 2,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_rare",
+                  "Picks": 1,
+                  "Count": 1,
+                  "CountMax": 2,
+                  "FoundInRaid": true
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 300
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 2,
+                  "Count": 1,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_rare",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 2,
+                  "Count": 1,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_rare",
+                  "Picks": 2,
+                  "Count": 2,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 800
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_rare",
+                  "Picks": 3,
+                  "Count": 1,
+                  "CountMax": 2,
+                  "FoundInRaid": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_rare",
+                  "Picks": 3,
+                  "Count": 4,
+                  "CountMax": 8,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_common",
+                  "Picks": 2,
+                  "Count": 2,
+                  "CountMax": 4,
+                  "FoundInRaid": true
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 800000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_rare",
+                  "Picks": 4,
+                  "Count": 3,
+                  "CountMax": 6,
+                  "FoundInRaid": true
+                },
+                {
+                  "List": "hideout_common",
+                  "Picks": 3,
+                  "Count": 1,
+                  "CountMax": 3,
+                  "FoundInRaid": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 2,
+                  "Count": 1,
+                  "CountMax": 2,
+                  "FoundInRaid": true
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "hideout_rare",
+                  "Picks": 1,
+                  "Count": 1,
+                  "CountMax": 1,
+                  "FoundInRaid": true
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "hideout_common",
+                  "Picks": 3,
+                  "Count": 1,
+                  "CountMax": 2,
+                  "FoundInRaid": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 150000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_mid",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 300000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "bd_gear",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_mid",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "bd_gear",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 500000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "bd_gear",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 85,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "gear_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Lucky",
+          "Weight": 15,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "boss": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 1
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 200000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_common",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 200000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_common",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 5
+                },
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 5
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_common",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "boss_gear",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 3
+                },
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 20
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_labs_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_labs_mid",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "keys_common",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 15
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "boss_gear",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "keys_labs_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 30
+                },
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 5
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_labs_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "boss_gear",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 30
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_labs_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "keys_labs_mid",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "boss_gear",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 5
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "69dd0de23dfe95d9e70b5ebb",
+                  "Count": 5
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 1
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 100000
+                }
+              ],
+              "Picks": []
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_common",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 75000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "keys_labs_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "valuables": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 200000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "val_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 800
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_mid",
+                  "Picks": 3,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "val_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "569668774bdc2da2298b4568",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "val_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "val_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 20
+                },
+                {
+                  "Tpl": "6656560053eaaa7a23349c86",
+                  "Count": 1
+                },
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 90,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "val_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Lucky",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "val_top",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "grenadier": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 150000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "grenades_mid",
+                  "Picks": 2,
+                  "Count": 2,
+                  "CountMax": 4
+                },
+                {
+                  "List": "grenades_top",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 3
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 400
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gl_rounds",
+                  "Picks": 2,
+                  "Count": 2,
+                  "CountMax": 4
+                },
+                {
+                  "List": "grenades_mid",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gl_launchers",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gl_rounds",
+                  "Picks": 3,
+                  "Count": 3,
+                  "CountMax": 6
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "grenades_top",
+                  "Picks": 2,
+                  "Count": 3,
+                  "CountMax": 5
+                },
+                {
+                  "List": "gl_rounds",
+                  "Picks": 2,
+                  "Count": 3,
+                  "CountMax": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gl_launchers",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "gl_rounds",
+                  "Picks": 4,
+                  "Count": 4,
+                  "CountMax": 8
+                },
+                {
+                  "List": "grenades_top",
+                  "Picks": 2,
+                  "Count": 4,
+                  "CountMax": 6
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 1000000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gl_launchers",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gl_rounds",
+                  "Picks": 5,
+                  "Count": 5,
+                  "CountMax": 10
+                },
+                {
+                  "List": "grenades_top",
+                  "Picks": 3,
+                  "Count": 3,
+                  "CountMax": 5
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "grenades_mid",
+                  "Picks": 2,
+                  "Count": 1,
+                  "CountMax": 3
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gl_rounds",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 4
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "grenades_top",
+                  "Picks": 1,
+                  "Count": 2,
+                  "CountMax": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shotgun": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 120000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 2,
+                  "Count": 20,
+                  "CountMax": 60
+                },
+                {
+                  "List": "sg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 400
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_mid",
+                  "Picks": 2,
+                  "Count": 40,
+                  "CountMax": 100
+                },
+                {
+                  "List": "sg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 3,
+                  "Count": 40,
+                  "CountMax": 80
+                },
+                {
+                  "List": "sg_mags_top",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "sg_mags_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "sg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 4,
+                  "Count": 80,
+                  "CountMax": 160
+                },
+                {
+                  "List": "sg_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 15
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 600000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 3,
+                  "Count": 100,
+                  "CountMax": 200
+                },
+                {
+                  "List": "sg_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_ammo_mid",
+                  "Picks": 1,
+                  "Count": 20,
+                  "CountMax": 60
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "sg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "sg_ammo_top",
+                  "Picks": 1,
+                  "Count": 20,
+                  "CountMax": 40
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "smg": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 120000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "smg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 400
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_mid",
+                  "Picks": 2,
+                  "Count": 90,
+                  "CountMax": 150
+                },
+                {
+                  "List": "smg_mags_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 3,
+                  "Count": 90,
+                  "CountMax": 180
+                },
+                {
+                  "List": "smg_mags_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "smg_supp",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 2,
+                  "Count": 120,
+                  "CountMax": 240
+                },
+                {
+                  "List": "smg_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 4,
+                  "Count": 150,
+                  "CountMax": 300
+                },
+                {
+                  "List": "smg_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "smg_supp",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 900000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 3,
+                  "Count": 200,
+                  "CountMax": 300
+                },
+                {
+                  "List": "smg_mags_top",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "smg_supp",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_ammo_mid",
+                  "Picks": 1,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "smg_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "smg_ammo_top",
+                  "Picks": 1,
+                  "Count": 40,
+                  "CountMax": 90
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sidearm": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 120000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 2,
+                  "Count": 30,
+                  "CountMax": 90
+                },
+                {
+                  "List": "pistol_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 400
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_mid",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "pistol_mags_mid",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 3,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "pistol_mags_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "pistol_supp",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 2,
+                  "Count": 90,
+                  "CountMax": 150
+                },
+                {
+                  "List": "pistol_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 4,
+                  "Count": 120,
+                  "CountMax": 240
+                },
+                {
+                  "List": "pistol_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "pistol_supp",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 15
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 600000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 3,
+                  "Count": 150,
+                  "CountMax": 300
+                },
+                {
+                  "List": "pistol_mags_top",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "pistol_supp",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_mid",
+                  "Picks": 1,
+                  "Count": 30,
+                  "CountMax": 90
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "pistol_mags_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "pistol_ammo_top",
+                  "Picks": 1,
+                  "Count": 30,
+                  "CountMax": 60
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "marksman": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 150000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 2,
+                  "Count": 40,
+                  "CountMax": 80
+                },
+                {
+                  "List": "dmr_mags",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_ammo_mid",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "dmr_mags",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 300000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 3,
+                  "Count": 60,
+                  "CountMax": 120
+                },
+                {
+                  "List": "dmr_supp",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_mags",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1200
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_optics",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_optics",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_supp",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 3,
+                  "Count": 100,
+                  "CountMax": 200
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 1000000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_optics",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_supp",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_mags",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 4,
+                  "Count": 100,
+                  "CountMax": 200
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_ammo_mid",
+                  "Picks": 1,
+                  "Count": 40,
+                  "CountMax": 90
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "dmr_mags",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "dmr_ammo_top",
+                  "Picks": 1,
+                  "Count": 40,
+                  "CountMax": 60
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hunter": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 200000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_mid",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 1,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 600
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 1,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 2,
+                  "Count": 90,
+                  "CountMax": 180
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 400000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_mid",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 2,
+                  "Count": 90,
+                  "CountMax": 180
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 3000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "nvg_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 3,
+                  "Count": 120,
+                  "CountMax": 240
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 20
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 700000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "bd_gear",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 3,
+                  "Count": 120,
+                  "CountMax": 240
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 60000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 1,
+                  "Count": 30,
+                  "CountMax": 60
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ammo": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 100000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 3,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 300
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 2,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 250000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 4,
+                  "Count": 90,
+                  "CountMax": 180
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 900
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 3,
+                  "Count": 120,
+                  "CountMax": 200
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 6,
+                  "Count": 150,
+                  "CountMax": 300
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 800000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 5,
+                  "Count": 200,
+                  "CountMax": 400
+                },
+                {
+                  "List": "smg_mags_top",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 1,
+                  "Count": 60,
+                  "CountMax": 120
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "ammo_mix_mid",
+                  "Picks": 2,
+                  "Count": 30,
+                  "CountMax": 60
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [],
+              "Picks": [
+                {
+                  "List": "ammo_mix_top",
+                  "Picks": 1,
+                  "Count": 40,
+                  "CountMax": 90
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "comfort": {
+      "Winner": [
+        {
+          "Name": "Good",
+          "Weight": 60,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 150000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "medkits",
+                  "Picks": 1,
+                  "Count": 1,
+                  "CountMax": 2
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 400
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Great",
+          "Weight": 30,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 300000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "medkits",
+                  "Picks": 2,
+                  "Count": 1
+                },
+                {
+                  "List": "stims",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 1000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_mid",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Jackpot",
+          "Weight": 10,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5696686a4bdc2da3298b456a",
+                  "Count": 2500
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 4,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "medkits",
+                  "Picks": 2,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5d235b4d86f7742e017bc88a",
+                  "Count": 10
+                },
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 600000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 3,
+                  "Count": 1
+                },
+                {
+                  "List": "gear_top",
+                  "Picks": 1,
+                  "Count": 1
+                },
+                {
+                  "List": "stims",
+                  "Picks": 3,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "RunnerUp": [
+        {
+          "Name": "Consolation",
+          "Weight": 100,
+          "Prizes": [
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 50000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "death_comfort",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 40000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "medkits",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            },
+            {
+              "Name": "",
+              "Items": [
+                {
+                  "Tpl": "5449016a4bdc2d6f028b456f",
+                  "Count": 30000
+                }
+              ],
+              "Picks": [
+                {
+                  "List": "stims",
+                  "Picks": 1,
+                  "Count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ItemLists": {
+    "nvg_mid": [
+      "5c066e3a0db834001b7353f0",
+      "5c0696830db834001d23f5da",
+      "67506ca81f18589016006aa6",
+      "57235b6f24597759bf5a30f1"
+    ],
+    "nvg_top": [
+      "5c0558060db834001b735271",
+      "689b889473ebd6871805edd6",
+      "5c110624d174af029e69734c"
+    ],
+    "gear_top": [
+      "545cdb794bdc2d3a198b456a",
+      "67ab2f28dafe3b22670c9116",
+      "5c0e625a86f7742d77340f62",
+      "5b44cd8b86f774503d30cba2",
+      "5ca2151486f774244a3b8d30",
+      "5ca21c6986f77479963115a7",
+      "68a97093431252e29a02dc06",
+      "5c0e655586f774045612eeb2",
+      "5c0e541586f7747fa54205c9",
+      "5e9dacf986f774054d6b89f4",
+      "68948a95d8f2b85fb705e2a6",
+      "693fd0e9deee848f70054999",
+      "69d28cdc274c032dd804afe0",
+      "628cd624459354321c4b7fa2",
+      "66b6295a8ca68c6461709efa",
+      "693fd13aa490096a05028cc8",
+      "69b10ebfde4dda4a140bddb8",
+      "6a7c8432f5f1ecf7b1033aee",
+      "64a5366719bab53bd203bf33",
+      "68948b118c57a8a52301d7ae",
+      "69e2441a18cb3157560855ec",
+      "628b9784bcf6e2659e09b8a2",
+      "5645bc214bdc2d363b8b4571",
+      "5aa7e276e5b5b000171d0647",
+      "5c091a4e0db834001d5addc8",
+      "5c0e874186f7745dc7616606",
+      "5c17a7ed2e2216152142459c",
+      "5e4bfc1586f774264f7582d3",
+      "5ea17ca01412a1425304d1c0",
+      "5f60b34a41e30a4ab12a6947",
+      "65709d2d21b9f815e208ff95",
+      "66b5f666cad6f002ab7214c2",
+      "675956062f6ddfe8ff0e2806",
+      "66b5f65ca7f72d197e70bcd6",
+      "6759655674aa5e0825040d62",
+      "66bdc28a0b603c26902b2011",
+      "68a9b3ca0a9c4f9398032c46",
+      "68a9beecbba00932ed0bc256",
+      "6a8462325494d3719f000824",
+      "69cbfe34c293038df7002963",
+      "69cd423343c6b278a2076cca",
+      "69ce47ca49b447e32200cbe9",
+      "69ce70a321c1fc42cd01affa",
+      "69ce70df606696c00301a760",
+      "6a83392e992762b7bf08ffb8",
+      "6a8339b9512ae66ef40af89b",
+      "6a84620eb9a884488e00094c",
+      "628bc7fb408e2b2e9c0801b1",
+      "5df8a4d786f77412672a1e3b",
+      "5c0e774286f77468413cc5b2",
+      "68947a8ce4bf255d1b0ca759",
+      "68947ab5a733b1602007e2fe",
+      "67458730df3c1da90b0b052b",
+      "5f5e46b96bdad616ad46d613",
+      "656e0436d44a1bb4220303a0",
+      "5ab8ebf186f7742d8b372e80",
+      "5a16b9fffcdbcb0176308b34",
+      "5aa2ba71e5b5b000137b758f",
+      "5b432b965acfc47a8774094e",
+      "5e4d34ca86f774264f758330",
+      "5f60cd6cf2bcbb675b00dac6",
+      "628e4e576d783146b124c64d",
+      "66b5f6a28ca68c6461709ed8",
+      "66b5f693acff495a294927e3",
+      "66b5f69ea7f72d197e70bcdb",
+      "66b5f6985891c84aab75ca76",
+      "66b5f68de98be930d701c00e",
+      "69c139c022093da1c50a8808",
+      "69c1632ca078dbb51e0e31b5",
+      "69c264c00f660b3f0d058fcf",
+      "69d3c156cdeff2f448010e2e",
+      "6a566628d1d0c640e6034ebb",
+      "6a56665a3b664c6b2c0d784a"
+    ],
+    "gear_mid": [
+      "5c0e51be86f774598e797894",
+      "5c0e53c886f7747fa54205c7",
+      "5c0e57ba86f7747fa141986d",
+      "5fd4c474dd870108a754b241",
+      "67ab2eecfe82855dcc0f2af6",
+      "60a283193cb70855c43a381d",
+      "68a89942431252e29a02dbf6",
+      "62a09d79de7ac81993580530",
+      "64be79e2bf8412471d0d9bcc",
+      "5e4abb5086f77406975c9342",
+      "6a7d8987b8903961a50d4f70",
+      "68948ad72c87773b9f06d73f",
+      "68948aebd8f2b85fb705e2b0",
+      "6a7c84862369e59dd30712f6",
+      "544a5caa4bdc2d1a388b4568",
+      "67ab49aab9c7a1e18c095686",
+      "69cfff99cb69530af90a8279",
+      "66b6295178bbc0200425f995",
+      "67ab4b2d6f7ae4aa550bbcf6",
+      "628d0618d1ba6e4fa07ce5a4",
+      "5ab8dced86f774646209ec87",
+      "60a3c70cde5f453f634816a3",
+      "5e4ac41886f77406a511c9a8",
+      "693fd1200ec97e98040bd3f9",
+      "69d27ebeb855150a70092ba3",
+      "67ab3ea96d7ece17bf0096f6",
+      "5a154d5cfcdbcb001a3b00da",
+      "5b40e1525acfc4771e1c6611",
+      "5b40e2bc5acfc40016388216",
+      "5ac8d6885acfc400180ae7b0",
+      "5ca20ee186f774799474abc2",
+      "5d5e9c74a4b9364855191c40",
+      "5d5e7d28a4b936645d161203",
+      "5e01ef6886f77445f643baa4",
+      "5e00c1ad86f774747333222c",
+      "5f60c74e3b85f6263c145586",
+      "61bca7cda0eae612383adf57",
+      "65719f0775149d62ce0a670b",
+      "67597d241d5a44f2f605df06",
+      "67597ceea35600b4c10cea86",
+      "68a986ca5c0073fa2d0d8cb8",
+      "6033fa48ffd42c541047f728",
+      "693bb59250fafa102607aeb7",
+      "639346cc1c8f182ad90c8972",
+      "59e763f286f7742ee57895da",
+      "5b44c6ae86f7742d1627baea",
+      "62a1b7fbc30cfa1d366af586",
+      "66b5f22b78bbc0200425f904",
+      "6034d2d697633951dc245ea6",
+      "5f5e467b0bc58666c37e7821",
+      "5c0e805e86f774683f3dd637",
+      "5d5d940f86f7742797262046",
+      "5ab8e79e86f7742d8b372e78",
+      "5a7c4850e899ef00150be885",
+      "5b40e3f35acfc40016388218",
+      "5b40e4035acfc47a87740943"
+    ],
+    "bd_gear": [
+      "689479eb30cc5ba7be00f5ff",
+      "689479a4a733b1602007e2eb",
+      "68947a4be4bf255d1b0ca746",
+      "689479cb47e5acd1e10be986",
+      "6866ad3853330f9b83064cf9"
+    ],
+    "hideout_rare": [
+      "5733279d245977289b77ec24",
+      "5d1b2fa286f77425227d1674",
+      "57347c2e24597744902c94a1",
+      "590a3b0486f7743954552bdb",
+      "5734779624597737e04bf329",
+      "5c06782b86f77426df5407d2",
+      "5d1b313086f77425227d1678",
+      "590c595c86f7747884343ad7",
+      "5c052f6886f7746b1e3db148",
+      "619cbf476b8a1b37a54eebf8",
+      "5d1b304286f774253763a528",
+      "590c392f86f77444754deb29",
+      "5d1b327086f7742525194449",
+      "59e35de086f7741778269d84",
+      "591094e086f7747caa7bb2ef",
+      "5d1b32c186f774252167a530"
+    ],
+    "hideout_common": [
+      "59e3658a86f7741776641ac4",
+      "573474f924597738002c6174",
+      "590c311186f77424d1667482",
+      "590c639286f774151567fa95",
+      "59e3639286f7741777737013",
+      "5d1b317c86f7742523398392",
+      "5af04b6486f774195a3ebb49",
+      "5e2af29386f7746d4159f077",
+      "62a0a098de7ac8199358053b",
+      "5bc9b355d4351e6d1509862a",
+      "59e3596386f774176c10a2a2",
+      "61bf83814088ec1a363d7097",
+      "5d1b392c86f77425243e98fe",
+      "5e2af37686f774755a234b65",
+      "5d1b376e86f774252519444e",
+      "5af0534a86f7743b6f354284",
+      "573478bc24597738002c6175",
+      "590c2e1186f77425357b6124",
+      "5bc9bc53d4351e00367fbcee",
+      "590c2c9c86f774245b1f03f2",
+      "59faf7ca86f7740dbe19f6c2",
+      "5d40419286f774318526545f",
+      "62a09ee4cf4a99369e262453",
+      "619cbfccbedcde2f5b3f7bdd",
+      "5734758f24597738025ee253",
+      "60391afc25aff57af81f7085",
+      "5d1b31ce86f7742523398394",
+      "5d235a5986f77443f6329bc6",
+      "62a09e73af34e73a266d932a",
+      "62a0a0bb621468534a797ad5",
+      "5e2af00086f7746d3f3c33f7"
+    ],
+    "val_mid": [
+      "590de71386f774347051a052",
+      "590de7e986f7741b096e5f32",
+      "62a091170b9d3c46de5b6cf2",
+      "62a08f4c4f842e1bd12d9d62",
+      "59e3639286f7741777737013",
+      "59e3658a86f7741776641ac4",
+      "573474f924597738002c6174",
+      "573478bc24597738002c6175",
+      "5e54f62086f774219b0f1937",
+      "59e3647686f774176a362507",
+      "5bc9bdb8d4351e003562b8a1",
+      "5d235a5986f77443f6329bc6",
+      "5734758f24597738025ee253",
+      "5f745ee30acaeb0d490d8c5b",
+      "66b37eb4acff495a29492407",
+      "5bc9c377d4351e3bac12251b",
+      "5939a00786f7742fe8132936",
+      "590de92486f77423d9312a33"
+    ],
+    "val_top": [
+      "62a09cfe4f842e1bd12da3e4",
+      "5bc9bc53d4351e00367fbcee",
+      "59faf7ca86f7740dbe19f6c2",
+      "5bc9b720d4351e450201234b",
+      "6937edb912d456a817083e82",
+      "60b0f7057897d47c5b04ab94",
+      "59faff1d86f7746c51718c9c",
+      "6656560053eaaa7a23349c86",
+      "5c1267ee86f77416ec610f72",
+      "6a4ce086b5644e9f0a08d08a"
+    ],
+    "keys_common": [
+      "59148f8286f7741b951ea113",
+      "5780cf7f2459777de4559322",
+      "68e95f4fa4a577e907015787",
+      "5448ba0b4bdc2d02308b456c",
+      "5addaffe86f77470b455f900",
+      "5ad5ccd186f774446d5706e9",
+      "5ad5d7d286f77450166e0a89",
+      "5ad7247386f7747487619dc3",
+      "664d3dd590294949fe2d81b7",
+      "6a33c17933cff6b88c08902e",
+      "62987dfc402c7f69bf010923",
+      "61aa5b7db225ac1ead7957c1",
+      "61aa5ba8018e9821b7368da9",
+      "61a6446f4b5f8b70f451b166",
+      "66265d7be65f224b2e17c6aa",
+      "5d80c60f86f77440373c4ece",
+      "5d80c62a86f7744036212b3f",
+      "5ede7a8229445733cb4c18e2",
+      "5a0f045e86f7745b0f0d0e42",
+      "5a0f068686f7745b0d4ea242",
+      "5a0f0f5886f7741c4e32a472",
+      "5a0eff2986f7741fd654e684",
+      "5a0eb6ac86f7743124037a28",
+      "5a0f075686f7745bcc42ee12",
+      "5a0f006986f7741ffd2fe484",
+      "5a0f08bc86f77478f33b84c2",
+      "64ccc24de61ea448b507d34d",
+      "64ccc25f95763a1ae376e447",
+      "63a3a93f8a56922e82001f5d",
+      "63a39e49cd6db0635c1975fc",
+      "68e95d71a3d110355b03e529",
+      "68e96180901b9b10270f1eed",
+      "5d08d21286f774736e7c94c3",
+      "68a4b745b63e97cc5a056a07"
+    ],
+    "keys_labs_mid": [
+      "5c1d0c5f86f7744bb2683cf0",
+      "5c1d0dc586f7744baf2e7b79",
+      "5c1d0d6d86f7744bb2683e1f",
+      "5c94bbff86f7747ee735c08f",
+      "5e42c81886f7742a01529f57",
+      "5e42c83786f7742a021fdf3c",
+      "5efde6b4f5448336730dbd61",
+      "679b9819a2f2dd4da9023512",
+      "66acd6702b17692df20144c0"
+    ],
+    "keys_labs_top": [
+      "5c1d0efb86f7744baf2e7b7b",
+      "5c1e495a86f7743109743dfb",
+      "5c1d0f4986f7744bb01837fa",
+      "6866ad3853330f9b83064cf9",
+      "67bdea8667098e658f064695",
+      "67bdf0e67c1ef7a648043531"
+    ],
+    "boss_gear": [
+      "5c0e874186f7745dc7616606",
+      "5c0e541586f7747fa54205c9",
+      "60a7ad3a0c5cb24b0134664a",
+      "60a7ad2a2198820d95707a2e",
+      "6a82d9800e3db08b8b0af0eb",
+      "609e860ebd219504d8507525"
+    ],
+    "stims": [
+      "5c0e531d86f7747fa23f4d42",
+      "5fca13ca637ee0341a484f46",
+      "637b612fb7afa97bfc3d7005",
+      "5c0e531286f7747fa54205c2",
+      "5ed515ece452db0eb56fc028",
+      "5ed51652f6c34d2cc26336a1",
+      "5c0e530286f7747fa1419862",
+      "5c0e534186f7747fa1419867",
+      "5ed515f6915ec335206e4152",
+      "5c10c8fd86f7743d7d706df3",
+      "5ed515c8d380ab312177c0fa",
+      "637b60c3b7afa97bfc3d7001",
+      "637b6179104668754b72f8f5"
+    ],
+    "medkits": [
+      "60098ad7c2240c0fe85c570a",
+      "5755356824597772cb798962",
+      "590c661e86f7741e566b646a",
+      "590c657e86f77412b013051d",
+      "590c678286f77426c9660122",
+      "544fb45d4bdc2dee738b4568"
+    ],
+    "pistol_mags_mid": [
+      "630767c37d50ff5e8a1ea71a",
+      "630769c4962d0247b029dc60",
+      "5a718da68dc32e000d46d264",
+      "5ef3448ab37dfd6af863525c",
+      "5cadc2e0ae9215051e1c21e7",
+      "63076701a987397c0816d21b",
+      "5fb651b52b1b027b1f50bcff",
+      "56d59948d2720bb7418b4582",
+      "6193d338de3cdf1d2614a6fc"
+    ],
+    "dmr_ammo_top": [
+      "5efb0c1bd79ff02a1f5e68d9",
+      "5a6086ea4f39f99cd479502f",
+      "6768c25aa7b238f14a08d3f6",
+      "5e023d48186a883be655e551",
+      "560d61e84bdc2da74d8b4571",
+      "5e023d34e8a400319a28ed44",
+      "5c0d688c86f77413ae3407b2",
+      "57a0e5022459774d1673f889",
+      "61962d879bb3d20b0946d385"
+    ],
+    "grenades_top": [
+      "617fd91e5539a84ec44ce155",
+      "618a431df1eb8e24b8741deb",
+      "58d3db5386f77426186285a0",
+      "66dae7cbeb28f0f96809f325",
+      "67b49e7335dec48e3e05e057"
+    ],
+    "sg_ammo_mid": [
+      "5d6e68b3a4b9361bca7e50b5",
+      "5d6e68e6a4b9361c140bcfe0",
+      "5d6e689ca4b9361bc8618956",
+      "5d6e68dea4b9361bcc29e659",
+      "5d6e6869a4b9361c140bcfde",
+      "58820d1224597753c90aeb13",
+      "5d6e6891a4b9361bd473feea",
+      "5d6e67fba4b9361bc73bc779",
+      "5d6e6772a4b936088465b17c",
+      "560d5e524bdc2d25448b4571"
+    ],
+    "dmr_optics": [
+      "676175789dcee773150c6925",
+      "62850c28da09541f43158cca",
+      "5aa66be6e5b5b0214e506e97",
+      "6a3ceaff7047a606b90f5321",
+      "618ba27d9008e4636a67f61d",
+      "6567e7681265c8a131069b0f",
+      "61714eec290d254f5e6b2ffc",
+      "68caad7f933990601c07f47c",
+      "5a37cb10c4a282329a73b4e7",
+      "56ea70acd2720b844b8b4594"
+    ],
+    "pistol_ammo_mid": [
+      "5efb0e16aeb21837e749c7ff",
+      "5a3c16fe86f77452b62de32a",
+      "64b7bbb74b75259c590fa897",
+      "56d59d3ad2720bdb418b4577",
+      "58864a4f2459770fcc257101",
+      "5c3df7d588a4501f290594e5",
+      "5efb0fc6aeb21837e749c801",
+      "5e81f423763d9f754677bf2e",
+      "5efb0d4f4bc50b58e81710f3",
+      "62330b3ed4dc74626d570b95",
+      "62330bfadc5883093563729b",
+      "62330c40bdd19b369e1e53d1",
+      "66a0d1c87d0d369e270bb9de",
+      "66a0d1f88486c69fce00fdf6",
+      "6576f93989f0062e741ba952",
+      "5a269f97c4a282000b151807",
+      "5a26abfac4a28232980eabff",
+      "5a26ac06c4a282000c5a90a8",
+      "5cc80f53e4a949000e1ea4f8",
+      "5cc80f67e4a949035e43bbba",
+      "5cc86840d7f00c002412c56c",
+      "5cc80f8fe4a949033b0224a2",
+      "5cc80f79e4a949033c7343b2"
+    ],
+    "grenades_mid": [
+      "5448be9a4bdc2dfd2f8b456a",
+      "5710c24ad2720bc3458b45a3",
+      "5a0c27731526d80618476ac4",
+      "619256e5f8af2c1a4e1f5d92",
+      "5e32f56fcb6d5863cc5e5ee4",
+      "5e340dcdcb6d5863cc5e5efb",
+      "5a2a57cfc4a2826c6e06d44a",
+      "69f07893e761ac1c200ae15b"
+    ],
+    "ammo_mix_top": [
+      "601949593ae8f707c4608daa",
+      "59e690b686f7746c9f75e848",
+      "54527ac44bdc2d36668b4567",
+      "5c0d5e4486f77478390952fe",
+      "56dff026d2720bb8668b4567",
+      "56dfef82d2720bbd668b4567",
+      "601aa3d2b2bcb34913271e6d",
+      "59e0d99486f7744a32234762",
+      "64b7af434b75259c590fa893",
+      "5efb0c1bd79ff02a1f5e68d9",
+      "5a6086ea4f39f99cd479502f",
+      "5e023d48186a883be655e551",
+      "560d61e84bdc2da74d8b4571",
+      "5efb0da7a29a85116f6ea05f",
+      "5c0d56a986f774449d5de529",
+      "5cc80f38e4a949001152b560",
+      "5cc86832d7f00c000d3a6e6c",
+      "5ba26835d4351e0035628ff5",
+      "5ba2678ad4351e44f824b344",
+      "5c0d688c86f77413ae3407b2",
+      "57a0e5022459774d1673f889",
+      "5fd20ff893a8961fc660a954",
+      "64b8725c4b75259c590fa899"
+    ],
+    "smg_ammo_mid": [
+      "5a3c16fe86f77452b62de32a",
+      "64b7bbb74b75259c590fa897",
+      "56d59d3ad2720bdb418b4577",
+      "58864a4f2459770fcc257101",
+      "5c3df7d588a4501f290594e5",
+      "5cc86840d7f00c002412c56c",
+      "5cc80f8fe4a949033b0224a2",
+      "5cc80f79e4a949033c7343b2",
+      "64b6979341772715af0f9c39",
+      "5ba26844d4351e00334c9475",
+      "5ba26812d4351e003201fef1",
+      "5efb0fc6aeb21837e749c801",
+      "5e81f423763d9f754677bf2e",
+      "5efb0d4f4bc50b58e81710f3"
+    ],
+    "smg_mags_top": [
+      "676176a162e0497044079f46",
+      "5c5db6742e2216000f1b2852",
+      "5a351711c4a282000b1521a4",
+      "6749c40822a2740bb408d066",
+      "5ba26586d4351e44f824b340",
+      "5ba2657ed4351e0035628ff2",
+      "5cc70093e4a949033c734312",
+      "5c5db6652e221600113fba51"
+    ],
+    "gl_rounds": [
+      "5f0c892565703e5c461894e9",
+      "5ede4739e0350d05467f73e8",
+      "5ede47405b097655935d7d16",
+      "5ede475b549eed7c6d5c18fb",
+      "5ede474b0c226a66f5402622",
+      "5656eb674bdc2d35148b457c"
+    ],
+    "sg_mags_mid": [
+      "5a966f51a2750c00156aacf6",
+      "625ff3046d721f05d93bf2ee",
+      "625ff2eb9f5537057932257d",
+      "5a78832ec5856700155a6ca3",
+      "6259bdcabd28e4721447a2aa",
+      "55d485804bdc2d8c2f8b456b",
+      "56deeefcd2720bc8328b4568"
+    ],
+    "gl_launchers": [
+      "5648b62b4bdc2d9d488b4585",
+      "6357c98711fb55120211f7e1",
+      "62e7e7bbe6da9612f743f1e0"
+    ],
+    "smg_mags_mid": [
+      "5de8eac42a78646d96665d91",
+      "5ba264f6d4351e0034777d52",
+      "5926c3b286f774640d189b6b",
+      "5c0672ed0db834001b7353f3",
+      "5d2f213448f0355009199284",
+      "5de8eaadbbaf010b10528a6d",
+      "599860ac86f77436b225ed1a",
+      "6699272a3c4fda6471005cc1",
+      "5fc3e466187fea44d52eda90",
+      "5894a05586f774094708ef75",
+      "5de8ea8ffd6b4e6e2276dc35",
+      "66992725ae08c5c29e0c4f9a"
+    ],
+    "sg_mags_top": [
+      "674fe8f6f34d761ab8020cc8",
+      "5cf8f3b0d7f00c00217872ef",
+      "6709133fa532466d5403fb7c",
+      "66ffaab91f7492c901027bb8",
+      "625ff31daaaa8c1130599f64"
+    ],
+    "pistol_supp": [
+      "5a7ad74e51dfba0015068f45",
+      "5a32a064c4a28200741e22de",
+      "5a33a8ebc4a282000c5a950d",
+      "5c7e8fab2e22165df16b889b",
+      "602a97060ddce744014caf6f",
+      "5c6165902e22160010261b28",
+      "5a27b6bec4a282000e496f78",
+      "62e2a7138e1ac9380579c122",
+      "5fc4b9b17283c4046c5814d7",
+      "5a9fb739a2750c003215717f"
+    ],
+    "dmr_mags": [
+      "6761770e48fa5c377e06fc3c",
+      "5b7bef9c5acfc43d102852ec",
+      "61695095d92c473c7702147a",
+      "65118f531b90b4fc77015083",
+      "5a9e81fba2750c00164f6b11",
+      "5c5970672e221602b21d7855",
+      "5c88f24b2e22160bc12c69a6",
+      "5cf12a15d7f00c05464b293f",
+      "57838f9f2459774a150289a0",
+      "587df583245977373c4f1129",
+      "5d25a6a48abbc306c62e6310",
+      "65293c7a17e14363030ad308",
+      "5d25a7b88abbc3054f3e60bc",
+      "57838f0b2459774a256959b2"
+    ],
+    "pistol_ammo_top": [
+      "5efb0da7a29a85116f6ea05f",
+      "5c0d56a986f774449d5de529",
+      "5c925fa22e221601da359b7b",
+      "5efb0cabfb3e451d70735af5",
+      "5ea2a8e200685063ec28c05a",
+      "62330c18744e5e31df12f516",
+      "668fe62ac62660a5d8071446",
+      "6a60f36fb3d057447a095aee",
+      "66a0d1e0ed648d72fe064d06",
+      "6576f4708ca9c4381d16cd9d",
+      "5a26ac0ec4a28200741e1e18",
+      "5cc80f38e4a949001152b560",
+      "5cc86832d7f00c000d3a6e6c"
+    ],
+    "smg_ammo_top": [
+      "5efb0da7a29a85116f6ea05f",
+      "5c0d56a986f774449d5de529",
+      "5c925fa22e221601da359b7b",
+      "5efb0e16aeb21837e749c7ff",
+      "5cc80f38e4a949001152b560",
+      "5cc86832d7f00c000d3a6e6c",
+      "5cc80f53e4a949000e1ea4f8",
+      "5cc80f67e4a949035e43bbba",
+      "5ba26835d4351e0035628ff5",
+      "5ba2678ad4351e44f824b344",
+      "5efb0cabfb3e451d70735af5",
+      "5ea2a8e200685063ec28c05a"
+    ],
+    "ammo_mix_mid": [
+      "59e6906286f7746c9f75e847",
+      "60194943740c5d77f6705eea",
+      "54527a984bdc2d4e668b4567",
+      "61962b617c6c7b169525f168",
+      "56dff061d2720bb5668b4567",
+      "56dff2ced2720bb4668b4567",
+      "5656d7c34bdc2d9d198b4587",
+      "59e4cf5286f7741778269d8a",
+      "59e4d24686f7741776641ac7",
+      "6768c25aa7b238f14a08d3f6",
+      "58dd3ad986f77403051cba8f",
+      "5a608bf24f39f98ffc77720e",
+      "5e023d34e8a400319a28ed44",
+      "59e77a2386f7742ee578960a",
+      "5887431f2459777e1612938f",
+      "5c925fa22e221601da359b7b",
+      "5efb0e16aeb21837e749c7ff",
+      "5a3c16fe86f77452b62de32a",
+      "5cc80f53e4a949000e1ea4f8",
+      "5cc80f67e4a949035e43bbba",
+      "5cc86840d7f00c002412c56c",
+      "64b6979341772715af0f9c39",
+      "5ba26844d4351e00334c9475",
+      "5ba26812d4351e003201fef1",
+      "61962d879bb3d20b0946d385",
+      "5c0d668f86f7747ccb7f13b2",
+      "57a0dfb82459774d3078b56c",
+      "619636be6db0f2477964e710",
+      "5fbe3ffdf8b6a877a729ea82",
+      "6196364158ef8c428c287d9f"
+    ],
+    "sg_ammo_top": [
+      "5d6e68a8a4b9360b6c0d54e2",
+      "5c0d591486f7744c505b416f",
+      "5d6e68c4a4b9361b93413f79",
+      "5d6e6911a4b9361bd5780d52",
+      "64b8ee384b75259c590fa89b",
+      "5d6e68d1a4b93622fe60e845",
+      "5d6e6806a4b936088465b17e"
+    ],
+    "death_comfort": [
+      "59e3658a86f7741776641ac4",
+      "62a08f4c4f842e1bd12d9d62",
+      "5e54f62086f774219b0f1937",
+      "573478bc24597738002c6175",
+      "59e3639286f7741777737013",
+      "62a091170b9d3c46de5b6cf2",
+      "590de71386f774347051a052",
+      "59e3647686f774176a362507"
+    ],
+    "smg_supp": [
+      "5cebec00d7f00c065c53522a",
+      "5ba26ae8d4351e00367f9bdb",
+      "66993733f74fef4dfd0b04ff",
+      "5c7955c22e221644f31bfd5e",
+      "59bffbb386f77435b379b9c2",
+      "63877c99e785640d436458ea"
+    ],
+    "dmr_ammo_mid": [
+      "58dd3ad986f77403051cba8f",
+      "5a608bf24f39f98ffc77720e",
+      "5e023e53d4353e3302577c4c",
+      "5e023e6e34d52a55c3304f71",
+      "5e023e88277cce2b522ff2b1",
+      "59e77a2386f7742ee578960a",
+      "5887431f2459777e1612938f",
+      "5e023cf8186a883be655e54f",
+      "64b8f7968532cf95ee0a0dbf",
+      "64b8f7b5389d7ffd620ccba2",
+      "64b8f7c241772715af0f9c3d",
+      "5c0d668f86f7747ccb7f13b2",
+      "57a0dfb82459774d3078b56c",
+      "6576f96220d53a5b8f3e395e"
+    ],
+    "dmr_supp": [
+      "6932af22cccd2b808a04385e",
+      "6a158e4abf497aade10030e0",
+      "6171367e1cb55961fa0fdb36",
+      "5fbe760793164a5b6278efc8",
+      "5fbe7618d6fa9c00c571bb6c",
+      "5dfa3d2b0dee1b22f862eade",
+      "5a34fe59c4a282000b1521a2",
+      "5e01ea19e9dc277128008c0b",
+      "59bffbb386f77435b379b9c2",
+      "63877c99e785640d436458ea"
+    ],
+    "pistol_mags_top": [
+      "5a718f958dc32e00094b97e7",
+      "6889f1c4f7a5d7de7b089550",
+      "5fb651dc85f90547f674b6f4",
+      "5a7ad2e851dfba0016153692",
+      "676176b762e0497044079f49",
+      "5d3eb5eca4b9363b1f22f8e4",
+      "5c920e902e221644f31c3c99",
+      "6193d3149fb0c665d5490e32"
+    ]
+  },
+  "HistoryEntries": 10,
+  "HallOfFameSize": 10
+}

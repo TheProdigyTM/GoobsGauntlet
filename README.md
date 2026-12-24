@@ -1,0 +1,100 @@
+# Goob's Gauntlet: Weekly Contests (SPT 5.0 server mod)
+
+Weekly kill-the-most, loot-the-most, survive-the-longest contests for your SPT / Fika server.
+Every week the server picks a couple of random contests, tracks who does best, keeps a live leaderboard in Discord,
+and when the week ends it rolls a prize and **mails it to the winners in game**. No clicking, no admin work.
+
+- **Server only.** Nothing to install on anyone's PC.
+- **28 contests** out of the box (27 on by default), every one of them switchable in the config.
+- **Themed prize pools** (shotgun kills win shotgun-ish stuff, Death Wish gets funny comfort prizes, and so on). 574 items in the default lists, all editable.
+- **Three Discord messages** that edit themselves forever, so your channel never fills up.
+- Needs **SPT 5.0.x**. Built for 5.0, not for 4.1.x.
+
+## Install
+1. Download the zip and, with the server OFF, extract it into your SPT folder so you end up with `SPT_Runtime\user\mods\GoobsGauntlet\`.
+2. Start the server once. It loads, runs in **DryRun** (nothing gets mailed yet) and starts week 1.
+3. Open `SPT_Runtime\user\mods\GoobsGauntlet\config\config.json`, paste your Discord webhook into `DiscordWebhookUrl` (or leave it empty for no Discord), and set `DryRun` to `false` when you're happy.
+4. Restart the server. Config is only read at startup.
+
+## How it counts
+Each profile's lifetime counters are read from the server every few minutes. A profile's score is how much the counter **grew** this week, so nobody starts with a head start and new profiles are welcome mid-week.
+
+A few contests work differently:
+- **Rich Extract** adds up the flea value of everything you carried out of a raid alive that wasn't in your inventory when the raid started. Bodies, floors, containers, it all counts. Die and it stays in the woods. Gear you brought in doesn't count, so you can't win by hoarding.
+- **Longest Shot, Rampage, Speedrunner, Rat Award** score one raid at a time and reset every Monday. Rampage is the most kills in one raid, Longest Shot the farthest kill, Speedrunner the fastest survived raid (raids under 2 minutes don't count, so no glitch extracts), and Rat Award the most survived raids with zero kills.
+
+## The contests
+Kills, PMC kills, Scav kills, Boss kills, Headshots, Knife kills, Grenade kills, Shotgun kills, SMG kills, Pistol kills, Marksman rifle kills, USEC kills, BEAR kills, Extracts, Run-throughs, Bodies looted, Rich Extract, Rounds fired, Raids played, Longest survivor, Broken bones, XP, Deaths (yes, really), Longest Shot, Rampage, Speedrunner and Rat Award.
+Each one has an emoji, a description, a unit and its own prize pool. Set `Enabled` to `false` on any you don't want.
+
+**Tripwire Tactician** (kills with tripwires and traps) ships **disabled**. It reads the game's tripwire kill counter, which I haven't been able to confirm gets filled in on every setup. Turn it on in the config if you want to try it, and tell me if it works.
+
+## Discord: three messages, all edited in place
+One webhook keeps three messages up to date:
+1. **Contest Hall of Fame**: all-time win counts plus the most recent winners.
+2. **Last Week's Results**: the full breakdown with prizes, replaced each time a week ends.
+3. **This Week's Contests**: the live leaderboard.
+
+They are created the first time the mod runs. The mod only touches Discord when a post's content changes, so if you delete one it comes back the next time that post changes (or after you clear its entry in `state.json`, see below). Webhook posts keep the name they were created with, so changing `DiscordUsername` only affects new posts.
+
+## Config highlights (`config\config.json`)
+- `DryRun`: **true** by default. Nothing is mailed, but Discord still updates.
+- `DiscordWebhookUrl` / `DiscordUsername`: your webhook and the name the posts show.
+- `ResetDay` / `ResetHour`: when a week ends (server local time). Default Monday 00:00.
+- `ContestsPerWeek`, `LeaderboardSize`, `RunnerUpPlaces` (places 2..N get the consolation roll), `HistoryEntries`, `HallOfFameSize`.
+- `ExcludeNicknames`: profiles that never take part (test profiles, admins).
+- `WinnerMessage` / `RunnerUpMessage`: the in-game mail text.
+- `Contests`: the list the server picks from. `Type` is `counter` (growth of a profile counter, named by `CounterKeys`), `xp` (XP gained), `value` (the Rich Extract rule) or `raid` (one raid at a time, picked by `Metric`: `longestshot`, `rampage`, `fastextract` with `LowerIsBetter` true and `MinRaidSeconds`, or `pacifist`).
+  Optional `ScoreDivisor` divides a counter before scoring (60 turns seconds into minutes, used by Longest Survivor). `UnitSingular` is the wording for a score of exactly 1.
+- `PrizePools`: named pools, each with a `Winner` list (1st place) and a `RunnerUp` list (places 2..N). A tier is picked by `Weight` (its chance), then a random prize inside the tier.
+  A prize is a bundle: fixed `Items` (`Tpl` = item template id, `Count`, `FoundInRaid`) plus random `Picks`.
+  A pick says "draw N different random items from this named list" (`List`, `Picks`, `Count`, optional `CountMax` for a random stack size), so every win is a fresh mix.
+- `ItemLists`: the named lists that picks draw from. Add or remove ids to taste.
+- Each contest has a `PrizePool` name (unknown names fall back to `default`).
+
+## Adding your own items to the prize pools
+The mod does **not** scan the server for loot. Prizes only come from the lists in your config, so you stay in control
+of what players can win. Changing prizes never needs a rebuild: edit `config\config.json` with the server OFF, then start the server.
+Bad ids are skipped and reported in the server log, along with how many lists and items loaded.
+
+**1. Find the item id.** Every item has a 24-character id (the "template id"):
+- In your SPT install: `SPT_Runtime\SPT_Data\database\templates\items.json` has every id. Names are in
+  `SPT_Runtime\SPT_Data\database\locales\global\en.json`, written as `<id> Name`. Search for the item name and copy the id next to it.
+- Items added by a mod: the mod's own page or files list its ids, and they work exactly like vanilla ones.
+
+**2. Put it in a list.** Find the list in `ItemLists` that fits and add the id:
+```json
+"ItemLists": {
+  "gear_top": [
+    "an-id-that-is-already-in-the-list",
+    "PASTE-YOUR-24-CHARACTER-ID-HERE"
+  ]
+}
+```
+Every prize that draws from `gear_top` can now give it. To make a brand new list, add a new name (for example `"my_mod_items": ["id1", "id2"]`).
+
+**3. Use a new list in a prize** (only needed for brand new lists). Inside a pool tier:
+```json
+{ "List": "my_mod_items", "Picks": 1, "Count": 1 }
+```
+That means "give 1 random item from `my_mod_items`". Add `"FoundInRaid": true` if it should be marked found in raid.
+
+## Testing without waiting a week
+Create an empty file named `finish-now.txt` in the mod folder. Within a few minutes the server ends the current week right then,
+rolls prizes (mails them if DryRun is false) and starts a new week. The file deletes itself.
+
+## State
+`state.json` in the mod folder holds the week start, baselines and the Discord message ids. Delete it (server off) to start over.
+
+**Reposting the Discord posts** (new channel, new webhook, or you deleted them): with the server OFF, open `state.json` and change the `"Hashes"` block to `"Hashes": {}`. On the next start the mod re-sends all three posts, and any message that no longer exists is posted fresh. For a brand new channel, also paste the new webhook into the config first. The server log will show a few harmless "edit failed (404), posting it again" warnings.
+
+## Building from source
+You need the .NET 10 SDK and an SPT 5.0 install. The project reads the SPT DLLs from your install (read only, nothing is copied into it).
+Run `BUILD.bat`, or `dotnet build Server\Server.csproj -c Release -p:SptDir="C:\path\to\your\SPT"`. The zip lands in `Server\bin\`.
+
+## Compatibility notes
+- Uses one Harmony patch on the server's end-of-raid handler to read raid results (Rich Extract and the raid contests). If another mod replaces that handler the raid contests may not score, and the server log will say so at startup.
+- Doesn't touch profiles, only reads them. Prizes go out as normal system mail.
+
+## License
+MIT, see `LICENSE`. Made by TheProdigalGoob.
