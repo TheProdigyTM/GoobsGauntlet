@@ -60,6 +60,22 @@ public sealed class WeekState
 
     /// <summary>profileId -> lifetime roubles of found-in-raid loot carried out alive (grows with every survived raid). Used by "value" contests.</summary>
     public Dictionary<string, long> ExtractValueTotals { get; set; } = new();
+
+    /// <summary>Grand Prize race: profileId -> points and placings since the last monthly payout.</summary>
+    public Dictionary<string, MonthRec> Month { get; set; } = new();
+    /// <summary>Discord text for the last monthly payout (shown under last week's results).</summary>
+    public string GrandText { get; set; } = "";
+    public string GrandMonth { get; set; } = "";
+    public bool GrandWasDryRun { get; set; }
+}
+
+public sealed class MonthRec
+{
+    public string Name { get; set; } = "";
+    public int Points { get; set; }
+    public int Firsts { get; set; }
+    public int Seconds { get; set; }
+    public int Thirds { get; set; }
 }
 
 internal sealed record Row(string ProfileId, string Name, long Score);
@@ -67,7 +83,7 @@ internal sealed record Row(string ProfileId, string Name, long Score);
 [Injectable(InjectionType.Singleton)]
 public sealed class ContestService(
     ISptLogger<ContestService> logger, SaveServer saveServer, MailSendService mail,
-    ItemHelper itemHelper, ModHelper modHelper, RagfairPriceService prices)
+    ItemHelper itemHelper, ModHelper modHelper, RagfairPriceService prices, KitService kits)
 {
     private static readonly JsonSerializerOptions ReadOpts = new()
     {
@@ -88,6 +104,7 @@ public sealed class ContestService(
     private string _modPath = "";
     private string _statePath = "";
     private string _finishNowPath = "";
+    private string _grandNowPath = "";
 
     private string? Webhook =>
         string.IsNullOrWhiteSpace(_cfg.DiscordWebhookUrl) || !_cfg.DiscordWebhookUrl.StartsWith("http") ? null : _cfg.DiscordWebhookUrl.TrimEnd('/');
@@ -102,6 +119,7 @@ public sealed class ContestService(
         var cfgPath = System.IO.Path.Combine(cfgDir, "config.json");
         _statePath = System.IO.Path.Combine(_modPath, "state.json");
         _finishNowPath = System.IO.Path.Combine(_modPath, "finish-now.txt");
+        _grandNowPath = System.IO.Path.Combine(_modPath, "grandprize-now.txt");
 
         if (!File.Exists(cfgPath))
         {
@@ -118,6 +136,8 @@ public sealed class ContestService(
         }
 
         ValidatePrizes();
+        try { kits.Load(_modPath); kits.Lockdown(); }
+        catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Grand Prize setup failed, monthly kit is off: {ex.Message}"); }
         return _cfg.Enabled;
     }
 
@@ -195,6 +215,8 @@ public sealed class ContestService(
             var profiles = saveServer.GetProfiles();
             if (profiles == null || profiles.Count == 0) return;
 
+            try { kits.Lockdown(); } catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Kit lockdown failed: {ex.Message}"); }
+
             var now = DateTime.Now;
             var weekStart = WeekStartFor(now);
 
@@ -215,6 +237,13 @@ public sealed class ContestService(
                 await FinishWeekAsync(profiles, stateWeek);
                 StartNewWeek(finishNow ? DateTime.Now : weekStart, profiles);
                 logger.Info($"[GoobsGauntlet] New week. Contests: {string.Join(", ", ActiveContests().Select(c => c.Title))}");
+            }
+
+            if (File.Exists(_grandNowPath))
+            {
+                try { File.Delete(_grandNowPath); } catch { /* ignore */ }
+                logger.Info("[GoobsGauntlet] grandprize-now.txt found, paying out the Grand Prize now.");
+                PayGrandPrize(DateTime.Now.ToString("MMMM"));
             }
 
             EnrolNewProfiles(profiles);
@@ -461,6 +490,7 @@ public sealed class ContestService(
                 {
                     var row = rows[i];
                     var place = i + 1;
+                    TallyPlace(row, place);
                     var pool = PoolFor(c);
                     var tiers = place == 1 ? pool.Winner : pool.RunnerUp;
                     var rolled = Roll(tiers, out var tier);
@@ -476,6 +506,10 @@ public sealed class ContestService(
             }
             fields.Add(new FieldDto { Name = $"{c.Emoji} {c.Title}", Value = Trunc($"{c.Description}\n{string.Join("\n", lines)}", 1024) });
         }
+
+        // monthly Grand Prize: pays out when the next week starts in a different month
+        if (kits.Config.Enabled && weekStart.AddDays(7).Month != weekStart.Month)
+            PayGrandPrize(weekStart.ToString("MMMM"));
 
         var keep = Math.Max(1, _cfg.HistoryEntries);
         if (_state.History.Count > keep * 4) _state.History = _state.History.Take(keep * 4).ToList();
@@ -554,6 +588,74 @@ public sealed class ContestService(
         return list;
     }
 
+    // ---------------------------------------------------------------- monthly Grand Prize
+
+    /// <summary>Called for every top finisher of a weekly contest: 1st/2nd/3rd earn points toward the monthly kit.</summary>
+    private void TallyPlace(Row row, int place)
+    {
+        var g = kits.Config;
+        if (!g.Enabled || place < 1 || place > g.PointsPerPlace.Count) return;
+        if (!_state.Month.TryGetValue(row.ProfileId, out var m)) _state.Month[row.ProfileId] = m = new MonthRec();
+        m.Name = row.Name;
+        m.Points += g.PointsPerPlace[place - 1];
+        if (place == 1) m.Firsts++; else if (place == 2) m.Seconds++; else if (place == 3) m.Thirds++;
+    }
+
+    /// <summary>Points, then most 1st places, then most 2nd places. A real tie after that is settled by coin flip at payout.</summary>
+    private List<KeyValuePair<string, MonthRec>> MonthRanking(bool coinFlip)
+    {
+        var q = _state.Month.Where(kv => kv.Value.Points >= Math.Max(1, kits.Config.MinPoints))
+            .OrderByDescending(kv => kv.Value.Points).ThenByDescending(kv => kv.Value.Firsts).ThenByDescending(kv => kv.Value.Seconds);
+        return (coinFlip ? q.ThenBy(_ => Random.Shared.Next()) : q.ThenBy(kv => kv.Value.Name, StringComparer.OrdinalIgnoreCase)).ToList();
+    }
+
+    private void PayGrandPrize(string monthLabel)
+    {
+        var g = kits.Config;
+        var ranking = MonthRanking(true);
+        var lines = new List<string>();
+        var winners = Math.Max(1, g.Winners);
+
+        if (ranking.Count == 0)
+            lines.Add("_Nobody earned any points this month. The kits stay in the vault._");
+        else if (g.Kits.Count == 0)
+            logger.Warning("[GoobsGauntlet] Grand Prize: no valid kits, nothing sent.");
+        else
+        {
+            for (var i = 0; i < Math.Min(winners, ranking.Count); i++)
+            {
+                var (pid, rec) = (ranking[i].Key, ranking[i].Value);
+                var place = i + 1;
+                var kit = kits.KitForPlace(place);
+                if (kit == null) continue;
+                var medal = place switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => $"#{place}" };
+                var sent = false;
+                try
+                {
+                    if (!_cfg.DryRun)
+                    {
+                        var items = kits.Build(kit);
+                        var text = g.Message.Replace("{name}", rec.Name).Replace("{month}", monthLabel)
+                            .Replace("{place}", place.ToString()).Replace("{points}", rec.Points.ToString());
+                        mail.SendSystemMessageToPlayer(new MongoId(pid), text, items,
+                            (long)TimeSpan.FromDays(Math.Max(1, _cfg.MailDaysToClaim)).TotalSeconds, new List<ProfileChangeEvent>());
+                        sent = true;
+                    }
+                }
+                catch (Exception ex) { logger.Error($"[GoobsGauntlet] Could not mail the Grand Prize kit to {rec.Name}: {ex.Message}"); }
+
+                lines.Add($"{medal} **{Esc(rec.Name)}** - {rec.Points} pts ({rec.Firsts}x 1st) -> 🎁 **{kit.Name}**{(sent ? "" : _cfg.DryRun ? " _(dry run)_" : " _(mail failed, see server log)_")}");
+                logger.Info($"[GoobsGauntlet] Grand Prize {monthLabel} #{place}: {rec.Name} ({rec.Points} pts) -> {kit.Name}{(sent ? "" : _cfg.DryRun ? " [dry run, not mailed]" : " [MAIL FAILED]")}");
+            }
+        }
+
+        _state.GrandMonth = monthLabel;
+        _state.GrandWasDryRun = _cfg.DryRun;
+        _state.GrandText = string.Join("\n", lines);
+        // a dry run keeps the tally so you can test again; a real payout starts the next month from zero
+        if (!_cfg.DryRun) _state.Month.Clear();
+    }
+
     private static MongoId NewId() => new(Convert.ToHexString(RandomNumberGenerator.GetBytes(12)).ToLowerInvariant());
 
     // ---------------------------------------------------------------- discord
@@ -587,6 +689,21 @@ public sealed class ContestService(
                 : string.Join("\n", rows.Select((r, i) => $"{Medal(i)} **{Esc(r.Name)}** - {r.Score:N0} {Units(c, r.Score)}"));
             fields.Add(new { name = $"{c.Emoji} {c.Title}", value = Trunc($"{c.Description}\n{value}", 1024), inline = false });
         }
+        if (kits.Config.Enabled && kits.Config.Kits.Count > 0)
+        {
+            var g = kits.Config;
+            var race = MonthRanking(false).Take(Math.Max(1, g.Winners) + 2).ToList();
+            var raceText = race.Count == 0
+                ? "_No points yet this month._"
+                : string.Join("\n", race.Select((kv, i) => $"{Medal(i)} **{Esc(kv.Value.Name)}** - {kv.Value.Points} pts ({kv.Value.Firsts}x 1st)"));
+            var pts = string.Join("/", g.PointsPerPlace);
+            fields.Add(new
+            {
+                name = $"🎁 Grand Prize Race ({DateTime.Now:MMMM})",
+                value = Trunc($"Weekly 1st/2nd/3rd earn {pts} points. The top {g.Winners} at month end each win a prize kit (1st gets the best). Die and it's gone!\n{raceText}", 1024),
+                inline = false
+            });
+        }
         var ts = new DateTimeOffset(NextReset).ToUnixTimeSeconds();
         hashSource = JsonSerializer.Serialize(fields, DiscordOpts) + ts;
         return new
@@ -602,6 +719,13 @@ public sealed class ContestService(
     private object BuildResults(out string hashSource)
     {
         var fields = _state.ResultsFields.Select(f => (object)new { name = f.Name, value = f.Value, inline = false }).ToList();
+        if (!string.IsNullOrEmpty(_state.GrandText))
+            fields.Add(new
+            {
+                name = $"🎁 Grand Prize - {_state.GrandMonth}{(_state.GrandWasDryRun ? " (test run)" : "")}",
+                value = Trunc(_state.GrandText, 1024),
+                inline = false
+            });
         var desc = string.IsNullOrEmpty(_state.ResultsWeek)
             ? "No finished weeks yet. Results land here when the week ends."
             : _state.ResultsWereDryRun

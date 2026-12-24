@@ -79,6 +79,21 @@ Every prize that draws from `gear_top` can now give it. To make a brand new list
 ```
 That means "give 1 random item from `my_mod_items`". Add `"FoundInRaid": true` if it should be marked found in raid.
 
+## Monthly Grand Prize (v1.1.0)
+Every weekly 1st, 2nd and 3rd place earns points (3, 2, 1 by default). At the end of the month (when the next week starts in a new month)
+the top 3 players each get ONE kit by mail, and the kits are tiered. 1st: gold Grizzly with suppressor, best ammo, 4 spare mags and a Fatman suit with Br5 plates.
+2nd: stainless Grizzly with extended barrel and compensator, mid ammo, 3 spare mags, no armor. 3rd: black Grizzly, basic ammo, 2 spare mags. Die with it and it is gone.
+All kits are plain lists in the config, so you can swap in any items you like.
+
+* Everything lives in `config\grandprize.json`, created with defaults on first start: winners, points, kits (every item and slot), message.
+* Ties: points, then most 1st places, then most 2nd places, then a coin flip.
+* Kit lockdown, done in memory at startup: the Grizzly and Fatman items are flagged uninsurable and their Ragman/Peacekeeper offers are removed.
+  The Grizzly and Fatman mod files are never edited. Ban the same item ids in your flea mod to keep them off the flea.
+* Needs the Grizzly Mk5 and R61 Fatman mods. If they are missing, the kit items are skipped with a warning.
+* Test it: with `DryRun` on, create an empty `grandprize-now.txt` in the mod folder. The next tick shows the payout in Discord and the log, nothing is mailed and the tally is kept.
+  With `DryRun` off, the same file really mails the kits and starts the month over.
+* Turn off the Commando give command in SPT's `core.json` before going live, or anyone can spawn the kit.
+
 ## Testing without waiting a week
 Create an empty file named `finish-now.txt` in the mod folder. Within a few minutes the server ends the current week right then,
 rolls prizes (mails them if DryRun is false) and starts a new week. The file deletes itself.
