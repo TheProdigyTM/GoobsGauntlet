@@ -2,6 +2,7 @@
 
 ## 1.2.1
 - New: `CountScavRaids` (default `false`). Scav raids no longer count for any contest (loot value, longest shot, rampage, fastest extract, pacifist), because a scav brings nothing in and so even its own starting gear counts as loot. Set it to `true` for a special event. A line in the server log says when a scav raid was skipped.
+- Updating from 1.2.0: copy only `GoobsGauntlet.Server.dll` over the old one and keep your own `config.json` (the zip contains a stock config that would overwrite yours). Missing settings use their defaults.
 - Heads up: this changes behavior for existing servers. Scav raids counted before; now they don't unless you turn it on.
 
 ## 1.2.0

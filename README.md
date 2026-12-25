@@ -16,6 +16,8 @@ and when the week ends it rolls a prize and **mails it to the winners in game**.
 3. Open `SPT_Runtime\user\mods\GoobsGauntlet\config\config.json`, paste your Discord webhook into `DiscordWebhookUrl` (or leave it empty for no Discord), and set `DryRun` to `false` when you're happy.
 4. Restart the server. Config is only read at startup.
 
+**Updating an existing install?** Don't extract the whole zip over it: the zip holds a fresh `config.json` that would replace yours (webhook and all). Just copy `GoobsGauntlet.Server.dll` from the zip over the old one and keep your `config.json`. New settings you don't have yet use their defaults.
+
 ## How it counts
 Each profile's lifetime counters are read from the server every few minutes. A profile's score is how much the counter **grew** this week, so nobody starts with a head start and new profiles are welcome mid-week.
 
