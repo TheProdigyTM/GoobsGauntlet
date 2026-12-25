@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- New: `CountScavRaids` (default `false`). Scav raids no longer count for any contest (loot value, longest shot, rampage, fastest extract, pacifist), because a scav brings nothing in and so even its own starting gear counts as loot. Set it to `true` for a special event. A line in the server log says when a scav raid was skipped.
+- Heads up: this changes behavior for existing servers. Scav raids counted before; now they don't unless you turn it on.
+
 ## 1.2.0
 - New: score caps. Give a contest a `MaxScore` and a player above it is ignored (`OverCap: "skip"`, default) or counted as the cap (`"clamp"`). Logged once per week. Off until you set a cap.
 - New: community goals (co-op mode). Server-wide targets with Bronze/Silver/Gold tiers; every contributor gets every reached tier by mail. Progress bar on the Discord board. Off by default: `"CommunityGoals": { "Enabled": true }`.

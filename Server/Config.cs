@@ -187,6 +187,10 @@ public sealed class ContestConfig
     /// <summary>Co-op server-wide goals. Off by default.</summary>
     public CommunityGoalsConfig CommunityGoals { get; set; } = new();
 
+    /// <summary>Do scav raids (including player scav runs) count for the contests? Off by default: a scav brings nothing in, so everything it
+    /// carries out, even its own starting gear, would count as loot. Turn it on for a special event.</summary>
+    public bool CountScavRaids { get; set; } = false;
+
     /// <summary>Profile nicknames that never take part (case-insensitive).</summary>
     public List<string> ExcludeNicknames { get; set; } = new();
 

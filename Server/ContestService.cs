@@ -438,12 +438,22 @@ public sealed class ContestService(
         catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Could not snapshot the pre-raid inventory: {ex.Message}"); }
     }
 
+    /// <summary>True when the finished raid was played as a scav ("Savage" side).</summary>
+    private static bool IsScavRaid(EndLocalRaidRequestData request) =>
+        string.Equals(request?.Results?.Profile?.Info?.Side?.ToString(), "Savage", StringComparison.OrdinalIgnoreCase);
+
     public void RecordRaid(MongoId sessionId, EndLocalRaidRequestData request)
     {
         try
         {
             var res = request?.Results;
             if (res == null) return;
+            if (!_cfg.CountScavRaids && IsScavRaid(request))
+            {
+                _preRaid.TryRemove(sessionId.ToString(), out _);
+                logger.Info("[GoobsGauntlet] That was a scav raid, so it does not count (CountScavRaids is off).");
+                return;
+            }
             RecordRaidMetrics(sessionId, request);
             if (!string.Equals(res.Result?.ToString(), "Survived", StringComparison.OrdinalIgnoreCase)) return;
             var items = res.Profile?.Inventory?.Items;

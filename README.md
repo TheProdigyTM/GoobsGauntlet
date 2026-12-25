@@ -45,6 +45,7 @@ They are created the first time the mod runs. The mod only touches Discord when 
 - `ExcludeNicknames`: profiles that never take part (test profiles, admins).
 - `WinnerMessage` / `RunnerUpMessage`: the in-game mail text.
 - `OverCap`: what happens to a score above a contest's `MaxScore` (see "Fair play" below). `skip` (default) or `clamp`.
+- `CountScavRaids`: do scav raids count for the contests? `false` by default (a scav brings nothing in, so its own starting gear would count as loot). Set `true` for a special event.
 - `CommunityGoals`: the co-op mode (see "Community goals" below). Off by default.
 - `Contests`: the list the server picks from. `Type` is `counter` (growth of a profile counter, named by `CounterKeys`), `xp` (XP gained), `value` (the Rich Extract rule) or `raid` (one raid at a time, picked by `Metric`: `longestshot`, `rampage`, `fastextract` with `LowerIsBetter` true and `MinRaidSeconds`, or `pacifist`).
   Optional `ScoreDivisor` divides a counter before scoring (60 turns seconds into minutes, used by Longest Survivor). `UnitSingular` is the wording for a score of exactly 1.
