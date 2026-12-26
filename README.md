@@ -143,9 +143,9 @@ Run `BUILD.bat`, or `dotnet build Server\Server.csproj -c Release -p:SptDir="C:\
 - Uses one Harmony patch on the server's end-of-raid handler to read raid results (Rich Extract and the raid contests). If another mod replaces that handler the raid contests may not score, and the server log will say so at startup.
 - Doesn't touch profiles, only reads them. Prizes go out as normal system mail.
 
-## Questions, bugs, ideas?
-Join the Goob's Workshop Discord: https://discord.gg/S4J2jrF7q2
-All my mods are free. Bug reports and requests are welcome there.
+## 💬 Join the Discord
+
+Found a bug? Got an idea? Want to yell at the bots? Come hang out in Goob's Workshop, where I take requests and break things on purpose: https://discord.gg/S4J2jrF7q2
 
 ## License
 MIT, see `LICENSE`. Made by TheProdigalGoob.
