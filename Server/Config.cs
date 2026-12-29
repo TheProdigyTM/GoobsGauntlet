@@ -33,6 +33,8 @@ public sealed class ContestDef
     /// What happens above it is decided by ContestConfig.OverCap. Applies to every contest type (for "raid" contests it caps the metric, e.g. metres or kills).</summary>
     public long MaxScore { get; set; } = 0;
     public bool Enabled { get; set; } = true;
+    /// <summary>Labels like "silly", "loot", "weapons", "combat", "survival", "rare", "cheesable". Used by OnlyTags / ExcludeTags in the config.</summary>
+    public List<string> Tags { get; set; } = new();
 }
 
 public sealed class PrizeItem
@@ -169,6 +171,11 @@ public sealed class ContestConfig
     public int ResetHour { get; set; } = 0;
 
     public int ContestsPerWeek { get; set; } = 2;
+
+    /// <summary>Only contests with at least one of these tags are picked (empty = no filter). Example: ["weapons","ammo"].</summary>
+    public List<string> OnlyTags { get; set; } = new();
+    /// <summary>Contests with any of these tags are never picked. Example: ["silly"] turns off all the silly ones.</summary>
+    public List<string> ExcludeTags { get; set; } = new();
     public int LeaderboardSize { get; set; } = 5;
 
     /// <summary>Places that get the winner roll (1) and the runner-up roll (2..N).</summary>
@@ -221,6 +228,72 @@ public sealed class ContestConfig
     private static ContestDef C(string id, string emoji, string title, string desc, string unit, params string[] keys) => new()
     {
         Id = id, Emoji = emoji, Title = title, Description = desc, Unit = unit, Type = "counter", CounterKeys = keys.ToList()
+    };
+
+
+    /// <summary>Built-in extra contests (1.3.0). Any of these missing from the player's config.json are added in memory at startup,
+    /// so updating the DLL alone brings them in. The config file itself is never rewritten. To change one, copy its entry into
+    /// config.json "Contests" (an entry with the same Id replaces the built-in one) or set "Enabled": false.</summary>
+    public static List<ContestDef> ExtraContests() => new()
+    {
+        new ContestDef { Id = "rifleman", Emoji = "🪖", Title = "Rifleman", Description = "Most kills with an assault rifle this week. The classic.", Unit = "rifle kills", UnitSingular = "rifle kill", Type = "counter", CounterKeys = new() { "KilledWithAssaultRifle" }, PrizePool = "ammo", Tags = new() { "weapons", "serious" }, Enabled = true },
+        new ContestDef { Id = "carbineclub", Emoji = "🧢", Title = "Carbine Club", Description = "Most kills with an assault carbine this week. Short barrels, big egos.", Unit = "carbine kills", UnitSingular = "carbine kill", Type = "counter", CounterKeys = new() { "KilledWithAssaultCarbine" }, PrizePool = "ammo", Tags = new() { "weapons" }, Enabled = true },
+        new ContestDef { Id = "snipersnest", Emoji = "🦅", Title = "Sniper's Nest", Description = "Most kills with a sniper rifle this week. Patience is a virtue.", Unit = "sniper kills", UnitSingular = "sniper kill", Type = "counter", CounterKeys = new() { "KilledWithSniperRifle" }, PrizePool = "marksman", Tags = new() { "weapons", "rare" }, Enabled = true },
+        new ContestDef { Id = "suppression", Emoji = "🧱", Title = "Suppression Fire", Description = "Most kills with a machine gun this week. Hold the trigger, hope for the best.", Unit = "machine gun kills", UnitSingular = "machine gun kill", Type = "counter", CounterKeys = new() { "KilledWithMachineGun" }, PrizePool = "gear", Tags = new() { "weapons", "rare" }, Enabled = true },
+        new ContestDef { Id = "thumper", Emoji = "🎆", Title = "Thumper", Description = "Most kills with a grenade launcher this week. Thump. Thump. Thump.", Unit = "launcher kills", UnitSingular = "launcher kill", Type = "counter", CounterKeys = new() { "KilledWithGrenadeLauncher" }, PrizePool = "grenadier", Tags = new() { "weapons", "silly", "rare" }, Enabled = true },
+        new ContestDef { Id = "freshmeat", Emoji = "🥩", Title = "Fresh Meat", Description = "Most kills of level 1-10 players this week. Not your proudest contest.", Unit = "fresh kills", UnitSingular = "fresh kill", Type = "counter", CounterKeys = new() { "KilledLevel0010" }, PrizePool = "comfort", Tags = new() { "combat", "silly" }, Enabled = true },
+        new ContestDef { Id = "sweatslayer", Emoji = "🥵", Title = "Sweat Slayer", Description = "Most kills of level 50-70 players this week. Go find the sweats.", Unit = "sweat kills", UnitSingular = "sweat kill", Type = "counter", CounterKeys = new() { "KilledLevel5070" }, PrizePool = "hunter", Tags = new() { "combat" }, Enabled = true },
+        new ContestDef { Id = "damagedealer", Emoji = "💢", Title = "Damage Dealer", Description = "Most total damage dealt this week, hit by hit.", Unit = "damage", UnitSingular = "damage", Type = "counter", CounterKeys = new() { "CombatDamage" }, PrizePool = "gear", Tags = new() { "combat", "serious" }, Enabled = true },
+        new ContestDef { Id = "sharpshooter", Emoji = "🎯", Title = "Sharpshooter", Description = "Most bullets that actually hit something this week.", Unit = "hits", UnitSingular = "hit", Type = "counter", CounterKeys = new() { "HitCount" }, PrizePool = "marksman", Tags = new() { "combat", "weapons" }, Enabled = true },
+        new ContestDef { Id = "medic", Emoji = "🩹", Title = "Medic!", Description = "Most HP healed this week. Easy to farm with a fall or barbed wire, so it ships OFF. Turn it on if you trust your friends.", Unit = "HP healed", UnitSingular = "HP healed", Type = "counter", CounterKeys = new() { "Heal" }, PrizePool = "comfort", Tags = new() { "combat", "silly", "cheesable" }, Enabled = false },
+        new ContestDef { Id = "bleedingheart", Emoji = "🩸", Title = "Bleeding Heart", Description = "Most blood lost this week. You are not drinking enough water.", Unit = "blood lost", UnitSingular = "blood lost", Type = "counter", CounterKeys = new() { "BloodLoss" }, PrizePool = "comfort", Tags = new() { "combat", "silly" }, Enabled = true },
+        new ContestDef { Id = "punchingbag", Emoji = "🥊", Title = "Human Punching Bag", Description = "Most chest damage taken this week. Chest day, every day.", Unit = "chest damage", UnitSingular = "chest damage", Type = "counter", CounterKeys = new() { "BodyPartDamage", "Chest" }, PrizePool = "comfort", Tags = new() { "combat", "silly" }, Enabled = true },
+        new ContestDef { Id = "concussed", Emoji = "😵", Title = "Concussed", Description = "Most concussions this week. Ring ring, who is it? Nobody. Just a brain bleed.", Unit = "concussions", UnitSingular = "concussion", Type = "counter", CounterKeys = new() { "Contusions" }, PrizePool = "comfort", Tags = new() { "combat", "silly" }, Enabled = true },
+        new ContestDef { Id = "limbloss", Emoji = "🦴", Title = "Limb Loss", Description = "Most blacked-out limbs this week. Please keep your arms inside the raid.", Unit = "limbs lost", UnitSingular = "limb lost", Type = "counter", CounterKeys = new() { "BodyPartsDestroyed" }, PrizePool = "comfort", Tags = new() { "combat", "silly" }, Enabled = true },
+        new ContestDef { Id = "marathon", Emoji = "🏃", Title = "Marathon", Description = "Most steps walked this week. Every raid is leg day.", Unit = "steps", UnitSingular = "step", Type = "counter", CounterKeys = new() { "Pedometer" }, PrizePool = "hideout", Tags = new() { "survival", "movement", "serious" }, Enabled = true },
+        new ContestDef { Id = "hydrationhero", Emoji = "🥤", Title = "Hydration Hero", Description = "Most drinks used this week. Stay hydrated, scavs.", Unit = "drinks", UnitSingular = "drink", Type = "counter", CounterKeys = new() { "UsedDrinks" }, PrizePool = "comfort", Tags = new() { "survival", "silly" }, Enabled = true },
+        new ContestDef { Id = "guncollector", Emoji = "🔫", Title = "Gun Collector", Description = "Most weapons picked up this week. Every gun deserves a home.", Unit = "weapons", UnitSingular = "weapon", Type = "counter", CounterKeys = new() { "Weapons" }, PrizePool = "gear", Tags = new() { "loot", "weapons" }, Enabled = true },
+        new ContestDef { Id = "attachmenthoarder", Emoji = "🔩", Title = "Attachment Hoarder", Description = "Most weapon mods picked up this week. Rails, rails everywhere.", Unit = "mods", UnitSingular = "mod", Type = "counter", CounterKeys = new() { "Mods" }, PrizePool = "gear", Tags = new() { "loot", "weapons" }, Enabled = true },
+        new ContestDef { Id = "ammohoarder", Emoji = "📦", Title = "Ammo Hoarder", Description = "Most ammo picked up this week. You can never have enough.", Unit = "ammo", UnitSingular = "ammo", Type = "counter", CounterKeys = new() { "Ammunitions" }, PrizePool = "ammo", Tags = new() { "loot", "ammo" }, Enabled = true },
+        new ContestDef { Id = "keymaster", Emoji = "🗝️", Title = "Keymaster", Description = "Most keys picked up this week. Jingle jingle.", Unit = "keys", UnitSingular = "key", Type = "counter", CounterKeys = new() { "Keys" }, PrizePool = "valuables", Tags = new() { "loot" }, Enabled = true },
+        new ContestDef { Id = "barterhunter", Emoji = "🧲", Title = "Barter Hunter", Description = "Most barter items picked up this week. Flea market fuel.", Unit = "barter items", UnitSingular = "barter item", Type = "counter", CounterKeys = new() { "BartItems" }, PrizePool = "hideout", Tags = new() { "loot" }, Enabled = true },
+        new ContestDef { Id = "geargoblin", Emoji = "🎽", Title = "Gear Goblin", Description = "Most armor, rigs and gear picked up this week. Hoard the drip.", Unit = "gear pieces", UnitSingular = "gear piece", Type = "counter", CounterKeys = new() { "Equipments" }, PrizePool = "gear", Tags = new() { "loot" }, Enabled = true },
+        new ContestDef { Id = "snackraider", Emoji = "🍫", Title = "Snack Raider", Description = "Most food and drink picked up this week. Tushonka tycoon.", Unit = "snacks", UnitSingular = "snack", Type = "counter", CounterKeys = new() { "FoodDrinks" }, PrizePool = "comfort", Tags = new() { "loot", "silly" }, Enabled = true },
+        new ContestDef { Id = "safecracker", Emoji = "🔐", Title = "Safe Cracker", Description = "Most safes looted this week. Rare, so every one counts.", Unit = "safes", UnitSingular = "safe", Type = "counter", CounterKeys = new() { "SafeLooted" }, PrizePool = "valuables", Tags = new() { "loot", "silly", "rare" }, Enabled = true },
+        new ContestDef { Id = "lockpicker", Emoji = "🪛", Title = "Lockpicker", Description = "Most locked containers opened this week. Keys? Where we're going we don't need keys.", Unit = "containers", UnitSingular = "container", Type = "counter", CounterKeys = new() { "LockableContainers" }, PrizePool = "valuables", Tags = new() { "loot", "rare" }, Enabled = true },
+    };
+
+    /// <summary>Tags for the original contests, used when their config entry has no Tags.</summary>
+    public static readonly Dictionary<string, List<string>> OriginalTags = new()
+    {
+        ["kills"] = new() { "combat", "serious" },
+        ["pmckills"] = new() { "combat", "serious" },
+        ["scavkills"] = new() { "combat" },
+        ["bosskills"] = new() { "combat" },
+        ["headshots"] = new() { "combat" },
+        ["extracts"] = new() { "survival" },
+        ["looter"] = new() { "loot" },
+        ["knife"] = new() { "weapons" },
+        ["traps"] = new() { "weapons", "silly", "rare" },
+        ["richextract"] = new() { "loot", "serious" },
+        ["deathwish"] = new() { "silly" },
+        ["raidaddict"] = new() { "survival" },
+        ["runthrough"] = new() { "survival" },
+        ["triggerhappy"] = new() { "ammo", "weapons" },
+        ["grenadier"] = new() { "weapons" },
+        ["shotgunsurgeon"] = new() { "weapons" },
+        ["spraypray"] = new() { "weapons" },
+        ["sidearm"] = new() { "weapons" },
+        ["marksman"] = new() { "weapons" },
+        ["usechunter"] = new() { "combat" },
+        ["bearhunter"] = new() { "combat" },
+        ["glasscannon"] = new() { "silly" },
+        ["xp"] = new() { "serious" },
+        ["longestsurvivor"] = new() { "survival" },
+        ["longestshot"] = new() { "weapons" },
+        ["rampage"] = new() { "combat" },
+        ["speedrunner"] = new() { "survival" },
+        ["ratnaward"] = new() { "silly", "survival" }
     };
 
     public static List<ContestDef> DefaultContests() => new()

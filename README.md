@@ -5,7 +5,7 @@ Every week the server picks a couple of random contests, tracks who does best, k
 and when the week ends it rolls a prize and **mails it to the winners in game**. No clicking, no admin work.
 
 - **Server only.** Nothing to install on anyone's PC.
-- **28 contests** out of the box (27 on by default), every one of them switchable in the config.
+- **53 contests** out of the box (51 on by default), every one of them switchable in the config, and filterable by tag (keep the weapon and ammo ones, drop the silly ones).
 - **Themed prize pools** (shotgun kills win shotgun-ish stuff, Death Wish gets funny comfort prizes, and so on). 574 items in the default lists, all editable.
 - **Three Discord messages** that edit themselves forever, so your channel never fills up.
 - Needs **SPT 5.0.x**. Built for 5.0, not for 4.1.x.
@@ -26,8 +26,25 @@ A few contests work differently:
 - **Longest Shot, Rampage, Speedrunner, Rat Award** score one raid at a time and reset every Monday. Rampage is the most kills in one raid, Longest Shot the farthest kill, Speedrunner the fastest survived raid (raids under 2 minutes don't count, so no glitch extracts), and Rat Award the most survived raids with zero kills.
 
 ## The contests
-Kills, PMC kills, Scav kills, Boss kills, Headshots, Knife kills, Grenade kills, Shotgun kills, SMG kills, Pistol kills, Marksman rifle kills, USEC kills, BEAR kills, Extracts, Run-throughs, Bodies looted, Rich Extract, Rounds fired, Raids played, Longest survivor, Broken bones, XP, Deaths (yes, really), Longest Shot, Rampage, Speedrunner and Rat Award.
+**Original 28:** Kills, PMC kills, Scav kills, Boss kills, Headshots, Knife kills, Grenade kills, Shotgun kills, SMG kills, Pistol kills, Marksman rifle kills, USEC kills, BEAR kills, Extracts, Run-throughs, Bodies looted, Rich Extract, Rounds fired, Raids played, Longest survivor, Broken bones, XP, Deaths (yes, really), Longest Shot, Rampage, Speedrunner, Rat Award and Tripwire Tactician.
+
+**New in 1.3.0 (25 more, all read counters your profiles already have):**
+- Weapons and targets: Rifleman, Carbine Club, Sniper's Nest, Suppression Fire, Thumper (grenade launchers), Fresh Meat (level 1-10 kills), Sweat Slayer (level 50-70 kills)
+- Combat: Damage Dealer, Sharpshooter (hits), Medic!, Bleeding Heart (blood lost), Human Punching Bag (chest damage taken), Concussed, Limb Loss
+- Movement and survival: Marathon (steps), Hydration Hero (drinks used)
+- Loot: Gun Collector, Attachment Hoarder, Ammo Hoarder, Keymaster, Barter Hunter, Gear Goblin, Snack Raider, Safe Cracker, Lockpicker
+
+**Medic!** ships **off**: healing is easy to farm (fall damage, barbed wire) and cheaters can top it. Turn it on if you trust your group.
+
 Each one has an emoji, a description, a unit and its own prize pool. Set `Enabled` to `false` on any you don't want.
+
+### Pick what you like with tags (v1.3.0)
+Every contest carries tags: `weapons`, `ammo`, `combat`, `loot`, `survival`, `movement`, `serious`, `silly`, `rare` and `cheesable`. Two settings in `config.json` use them:
+- `"ExcludeTags": ["silly"]` never picks a contest that has any of these tags.
+- `"OnlyTags": ["weapons", "ammo"]` only picks contests that have at least one of these tags.
+Leave both empty (default) for everything. If your `config.json` is from an older version, the mod adds both settings (empty) for you the first time it starts, with a one-time backup next to it, so nobody has to edit anything. You can still switch single contests with `"Enabled": false`. If the tags leave nothing to pick, the mod ignores them and says so in the server log.
+
+**Updating from an older version:** copy only the new `GoobsGauntlet.Server.dll` over the old one. The mod adds the new contests in memory at startup (with the defaults above) and keeps all your own settings in `config.json`. To tune a built-in one (prize pool, `MaxScore`, wording) copy its entry from the stock `config.json` in the zip into your own `Contests` list; an entry with the same `Id` replaces the built-in one.
 
 **Tripwire Tactician** (kills with tripwires and traps) ships **disabled**. It reads the game's tripwire kill counter, which I haven't been able to confirm gets filled in on every setup. Turn it on in the config if you want to try it, and tell me if it works.
 

@@ -126,6 +126,7 @@ public sealed class ContestService(
             File.WriteAllText(cfgPath, JsonSerializer.Serialize(new ContestConfig(), WriteOpts));
             logger.Info("[GoobsGauntlet] Wrote a default config.json (DryRun is ON, nothing gets mailed until you turn it off).");
         }
+        AddMissingSettings(cfgPath);
         try { _cfg = JsonSerializer.Deserialize<ContestConfig>(File.ReadAllText(cfgPath), ReadOpts) ?? new ContestConfig(); }
         catch (Exception ex) { logger.Error($"[GoobsGauntlet] config.json is broken, mod disabled: {ex.Message}"); return false; }
 
@@ -135,11 +136,56 @@ public sealed class ContestService(
             catch (Exception ex) { logger.Warning($"[GoobsGauntlet] state.json unreadable, starting a fresh week: {ex.Message}"); _state = new WeekState(); }
         }
 
+        MergeExtraContests();
         ValidatePrizes();
         ValidateGoals();
         try { kits.Load(_modPath); kits.Lockdown(); }
         catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Grand Prize setup failed, monthly kit is off: {ex.Message}"); }
         return _cfg.Enabled;
+    }
+
+
+    /// <summary>Older config.json files do not have the tag settings. Adds them (empty = no filter) right under ContestsPerWeek so people see them and never have to edit anything. Makes a one-time backup first.</summary>
+    private void AddMissingSettings(string cfgPath)
+    {
+        try
+        {
+            var text = File.ReadAllText(cfgPath);
+            if (text.Contains("\"OnlyTags\"")) return;
+            var rx = new System.Text.RegularExpressions.Regex("(\\r?\\n)([ \\t]*)\"ContestsPerWeek\"[ \\t]*:[ \\t]*(\\d+)(,?)");
+            if (!rx.IsMatch(text)) return;
+            var bak = cfgPath + ".bak-before-tags";
+            if (!File.Exists(bak)) File.Copy(cfgPath, bak);
+            var fixedText = rx.Replace(text, m => m.Groups[1].Value + m.Groups[2].Value + "\"ContestsPerWeek\": " + m.Groups[3].Value + "," +
+                m.Groups[1].Value + m.Groups[2].Value + "\"OnlyTags\": []," +
+                m.Groups[1].Value + m.Groups[2].Value + "\"ExcludeTags\": []" + m.Groups[4].Value, 1);
+            JsonDocument.Parse(fixedText).Dispose();
+            File.WriteAllText(cfgPath, fixedText);
+            logger.Info("[GoobsGauntlet] Added the new OnlyTags / ExcludeTags settings to your config.json (empty = every contest can be picked). Backup: config.json.bak-before-tags");
+        }
+        catch (Exception ex) { logger.Warning($"[GoobsGauntlet] Could not add the new tag settings to config.json (the mod still works with defaults): {ex.Message}"); }
+    }
+
+    /// <summary>Adds the built-in extra contests that the config.json does not have, and fills in tags for the original ones. In memory only.</summary>
+    private void MergeExtraContests()
+    {
+        var have = _cfg.Contests.Select(c => c.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var added = 0;
+        foreach (var extra in ContestConfig.ExtraContests())
+            if (have.Add(extra.Id)) { _cfg.Contests.Add(extra); added++; }
+        foreach (var c in _cfg.Contests)
+            if (c.Tags.Count == 0 && ContestConfig.OriginalTags.TryGetValue(c.Id, out var tags)) c.Tags = tags.ToList();
+        if (added > 0) logger.Info($"[GoobsGauntlet] Added {added} built-in contest(s) that are not in your config.json. Set \"Enabled\": false or use ExcludeTags to turn any off.");
+    }
+
+    private bool TagAllowed(ContestDef c)
+    {
+        var only = _cfg.OnlyTags.Where(t => !string.IsNullOrWhiteSpace(t)).ToList();
+        var skip = _cfg.ExcludeTags.Where(t => !string.IsNullOrWhiteSpace(t)).ToList();
+        bool Has(string t) => c.Tags.Any(x => string.Equals(x, t, StringComparison.OrdinalIgnoreCase));
+        if (only.Count > 0 && !only.Any(Has)) return false;
+        if (skip.Any(Has)) return false;
+        return true;
     }
 
     public int PollMinutes => Math.Max(1, _cfg.PollMinutes);
@@ -384,7 +430,12 @@ public sealed class ContestService(
 
     private void StartNewWeek(DateTime weekStart, Dictionary<MongoId, SPTarkov.Server.Core.Models.Eft.Profile.SptProfile> profiles)
     {
-        var pool = _cfg.Contests.Where(c => c.Enabled).ToList();
+        var pool = _cfg.Contests.Where(c => c.Enabled && TagAllowed(c)).ToList();
+        if (pool.Count == 0)
+        {
+            logger.Warning("[GoobsGauntlet] OnlyTags / ExcludeTags leave no contest to pick, ignoring the tag filters this week.");
+            pool = _cfg.Contests.Where(c => c.Enabled).ToList();
+        }
         var fresh = pool.Where(c => !_state.LastContestIds.Contains(c.Id)).ToList();
         var source = fresh.Count >= _cfg.ContestsPerWeek ? fresh : pool;
         var picked = source.OrderBy(_ => Random.Shared.Next()).Take(Math.Max(1, _cfg.ContestsPerWeek)).Select(c => c.Id).ToList();

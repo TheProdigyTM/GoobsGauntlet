@@ -7,6 +7,8 @@
   "ResetDay": "Monday",
   "ResetHour": 0,
   "ContestsPerWeek": 2,
+  "OnlyTags": [],
+  "ExcludeTags": [],
   "LeaderboardSize": 5,
   "RunnerUpPlaces": 2,
   "MailDaysToClaim": 30,
@@ -27,7 +29,11 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "default",
-      "UnitSingular": "kill"
+      "UnitSingular": "kill",
+      "Tags": [
+        "combat",
+        "serious"
+      ]
     },
     {
       "Id": "pmckills",
@@ -42,7 +48,11 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "gear",
-      "UnitSingular": "PMC kill"
+      "UnitSingular": "PMC kill",
+      "Tags": [
+        "combat",
+        "serious"
+      ]
     },
     {
       "Id": "scavkills",
@@ -57,7 +67,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "hideout",
-      "UnitSingular": "Scav kill"
+      "UnitSingular": "Scav kill",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "bosskills",
@@ -72,7 +85,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "boss",
-      "UnitSingular": "boss kill"
+      "UnitSingular": "boss kill",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "headshots",
@@ -87,7 +103,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "gear",
-      "UnitSingular": "headshot"
+      "UnitSingular": "headshot",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "extracts",
@@ -103,7 +122,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "hideout",
-      "UnitSingular": "extract"
+      "UnitSingular": "extract",
+      "Tags": [
+        "survival"
+      ]
     },
     {
       "Id": "looter",
@@ -118,7 +140,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "valuables",
-      "UnitSingular": "body"
+      "UnitSingular": "body",
+      "Tags": [
+        "loot"
+      ]
     },
     {
       "Id": "knife",
@@ -133,7 +158,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "gear",
-      "UnitSingular": "knife kill"
+      "UnitSingular": "knife kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "traps",
@@ -148,7 +176,12 @@
       "MinScore": 1,
       "Enabled": false,
       "PrizePool": "default",
-      "UnitSingular": "trap kill"
+      "UnitSingular": "trap kill",
+      "Tags": [
+        "weapons",
+        "silly",
+        "rare"
+      ]
     },
     {
       "Id": "richextract",
@@ -161,7 +194,11 @@
       "UnitSingular": "rouble",
       "MinScore": 1000,
       "Enabled": true,
-      "PrizePool": "valuables"
+      "PrizePool": "valuables",
+      "Tags": [
+        "loot",
+        "serious"
+      ]
     },
     {
       "Id": "deathwish",
@@ -176,7 +213,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "comfort",
-      "UnitSingular": "death"
+      "UnitSingular": "death",
+      "Tags": [
+        "silly"
+      ]
     },
     {
       "Id": "raidaddict",
@@ -191,7 +231,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "default",
-      "UnitSingular": "raid"
+      "UnitSingular": "raid",
+      "Tags": [
+        "survival"
+      ]
     },
     {
       "Id": "runthrough",
@@ -207,7 +250,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "default",
-      "UnitSingular": "run-through"
+      "UnitSingular": "run-through",
+      "Tags": [
+        "survival"
+      ]
     },
     {
       "Id": "triggerhappy",
@@ -222,7 +268,11 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "ammo",
-      "UnitSingular": "round"
+      "UnitSingular": "round",
+      "Tags": [
+        "ammo",
+        "weapons"
+      ]
     },
     {
       "Id": "grenadier",
@@ -237,7 +287,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "grenadier",
-      "UnitSingular": "grenade kill"
+      "UnitSingular": "grenade kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "shotgunsurgeon",
@@ -252,7 +305,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "shotgun",
-      "UnitSingular": "shotgun kill"
+      "UnitSingular": "shotgun kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "spraypray",
@@ -267,7 +323,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "smg",
-      "UnitSingular": "SMG kill"
+      "UnitSingular": "SMG kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "sidearm",
@@ -282,7 +341,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "sidearm",
-      "UnitSingular": "pistol kill"
+      "UnitSingular": "pistol kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "marksman",
@@ -297,7 +359,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "marksman",
-      "UnitSingular": "marksman kill"
+      "UnitSingular": "marksman kill",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "usechunter",
@@ -312,7 +377,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "hunter",
-      "UnitSingular": "USEC kill"
+      "UnitSingular": "USEC kill",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "bearhunter",
@@ -327,7 +395,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "hunter",
-      "UnitSingular": "BEAR kill"
+      "UnitSingular": "BEAR kill",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "glasscannon",
@@ -342,7 +413,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "default",
-      "UnitSingular": "fracture"
+      "UnitSingular": "fracture",
+      "Tags": [
+        "silly"
+      ]
     },
     {
       "Id": "xp",
@@ -355,7 +429,10 @@
       "MinScore": 1,
       "Enabled": true,
       "PrizePool": "default",
-      "UnitSingular": "XP"
+      "UnitSingular": "XP",
+      "Tags": [
+        "serious"
+      ]
     },
     {
       "Id": "longestsurvivor",
@@ -372,7 +449,10 @@
       "MinScore": 10,
       "ScoreDivisor": 60,
       "Enabled": true,
-      "PrizePool": "default"
+      "PrizePool": "default",
+      "Tags": [
+        "survival"
+      ]
     },
     {
       "Id": "longestshot",
@@ -385,7 +465,10 @@
       "UnitSingular": "metre",
       "MinScore": 50,
       "Enabled": true,
-      "PrizePool": "marksman"
+      "PrizePool": "marksman",
+      "Tags": [
+        "weapons"
+      ]
     },
     {
       "Id": "rampage",
@@ -398,7 +481,10 @@
       "UnitSingular": "kill in one raid",
       "MinScore": 5,
       "Enabled": true,
-      "PrizePool": "hunter"
+      "PrizePool": "hunter",
+      "Tags": [
+        "combat"
+      ]
     },
     {
       "Id": "speedrunner",
@@ -413,7 +499,10 @@
       "MinRaidSeconds": 120,
       "MinScore": 1,
       "Enabled": true,
-      "PrizePool": "default"
+      "PrizePool": "default",
+      "Tags": [
+        "survival"
+      ]
     },
     {
       "Id": "ratnaward",
@@ -427,7 +516,611 @@
       "MinRaidSeconds": 120,
       "MinScore": 1,
       "Enabled": true,
-      "PrizePool": "comfort"
+      "PrizePool": "comfort",
+      "Tags": [
+        "silly",
+        "survival"
+      ]
+    },
+    {
+      "Id": "rifleman",
+      "Emoji": "🪖",
+      "Title": "Rifleman",
+      "Description": "Most kills with an assault rifle this week. The classic.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithAssaultRifle"
+      ],
+      "Unit": "rifle kills",
+      "UnitSingular": "rifle kill",
+      "PrizePool": "ammo",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "weapons",
+        "serious"
+      ]
+    },
+    {
+      "Id": "carbineclub",
+      "Emoji": "🧢",
+      "Title": "Carbine Club",
+      "Description": "Most kills with an assault carbine this week. Short barrels, big egos.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithAssaultCarbine"
+      ],
+      "Unit": "carbine kills",
+      "UnitSingular": "carbine kill",
+      "PrizePool": "ammo",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "weapons"
+      ]
+    },
+    {
+      "Id": "snipersnest",
+      "Emoji": "🦅",
+      "Title": "Sniper's Nest",
+      "Description": "Most kills with a sniper rifle this week. Patience is a virtue.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithSniperRifle"
+      ],
+      "Unit": "sniper kills",
+      "UnitSingular": "sniper kill",
+      "PrizePool": "marksman",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "weapons",
+        "rare"
+      ]
+    },
+    {
+      "Id": "suppression",
+      "Emoji": "🧱",
+      "Title": "Suppression Fire",
+      "Description": "Most kills with a machine gun this week. Hold the trigger, hope for the best.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithMachineGun"
+      ],
+      "Unit": "machine gun kills",
+      "UnitSingular": "machine gun kill",
+      "PrizePool": "gear",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "weapons",
+        "rare"
+      ]
+    },
+    {
+      "Id": "thumper",
+      "Emoji": "🎆",
+      "Title": "Thumper",
+      "Description": "Most kills with a grenade launcher this week. Thump. Thump. Thump.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledWithGrenadeLauncher"
+      ],
+      "Unit": "launcher kills",
+      "UnitSingular": "launcher kill",
+      "PrizePool": "grenadier",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "weapons",
+        "silly",
+        "rare"
+      ]
+    },
+    {
+      "Id": "freshmeat",
+      "Emoji": "🥩",
+      "Title": "Fresh Meat",
+      "Description": "Most kills of level 1-10 players this week. Not your proudest contest.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledLevel0010"
+      ],
+      "Unit": "fresh kills",
+      "UnitSingular": "fresh kill",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "silly"
+      ]
+    },
+    {
+      "Id": "sweatslayer",
+      "Emoji": "🥵",
+      "Title": "Sweat Slayer",
+      "Description": "Most kills of level 50-70 players this week. Go find the sweats.",
+      "Type": "counter",
+      "CounterKeys": [
+        "KilledLevel5070"
+      ],
+      "Unit": "sweat kills",
+      "UnitSingular": "sweat kill",
+      "PrizePool": "hunter",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat"
+      ]
+    },
+    {
+      "Id": "damagedealer",
+      "Emoji": "💢",
+      "Title": "Damage Dealer",
+      "Description": "Most total damage dealt this week, hit by hit.",
+      "Type": "counter",
+      "CounterKeys": [
+        "CombatDamage"
+      ],
+      "Unit": "damage",
+      "UnitSingular": "damage",
+      "PrizePool": "gear",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "serious"
+      ]
+    },
+    {
+      "Id": "sharpshooter",
+      "Emoji": "🎯",
+      "Title": "Sharpshooter",
+      "Description": "Most bullets that actually hit something this week.",
+      "Type": "counter",
+      "CounterKeys": [
+        "HitCount"
+      ],
+      "Unit": "hits",
+      "UnitSingular": "hit",
+      "PrizePool": "marksman",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "weapons"
+      ]
+    },
+    {
+      "Id": "medic",
+      "Emoji": "🩹",
+      "Title": "Medic!",
+      "Description": "Most HP healed this week. Easy to farm with a fall or barbed wire, so it ships OFF. Turn it on if you trust your friends.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Heal"
+      ],
+      "Unit": "HP healed",
+      "UnitSingular": "HP healed",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": false,
+      "Tags": [
+        "combat",
+        "silly",
+        "cheesable"
+      ]
+    },
+    {
+      "Id": "bleedingheart",
+      "Emoji": "🩸",
+      "Title": "Bleeding Heart",
+      "Description": "Most blood lost this week. You are not drinking enough water.",
+      "Type": "counter",
+      "CounterKeys": [
+        "BloodLoss"
+      ],
+      "Unit": "blood lost",
+      "UnitSingular": "blood lost",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "silly"
+      ]
+    },
+    {
+      "Id": "punchingbag",
+      "Emoji": "🥊",
+      "Title": "Human Punching Bag",
+      "Description": "Most chest damage taken this week. Chest day, every day.",
+      "Type": "counter",
+      "CounterKeys": [
+        "BodyPartDamage",
+        "Chest"
+      ],
+      "Unit": "chest damage",
+      "UnitSingular": "chest damage",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "silly"
+      ]
+    },
+    {
+      "Id": "concussed",
+      "Emoji": "😵",
+      "Title": "Concussed",
+      "Description": "Most concussions this week. Ring ring, who is it? Nobody. Just a brain bleed.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Contusions"
+      ],
+      "Unit": "concussions",
+      "UnitSingular": "concussion",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "silly"
+      ]
+    },
+    {
+      "Id": "limbloss",
+      "Emoji": "🦴",
+      "Title": "Limb Loss",
+      "Description": "Most blacked-out limbs this week. Please keep your arms inside the raid.",
+      "Type": "counter",
+      "CounterKeys": [
+        "BodyPartsDestroyed"
+      ],
+      "Unit": "limbs lost",
+      "UnitSingular": "limb lost",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "combat",
+        "silly"
+      ]
+    },
+    {
+      "Id": "marathon",
+      "Emoji": "🏃",
+      "Title": "Marathon",
+      "Description": "Most steps walked this week. Every raid is leg day.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Pedometer"
+      ],
+      "Unit": "steps",
+      "UnitSingular": "step",
+      "PrizePool": "hideout",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "survival",
+        "movement",
+        "serious"
+      ]
+    },
+    {
+      "Id": "hydrationhero",
+      "Emoji": "🥤",
+      "Title": "Hydration Hero",
+      "Description": "Most drinks used this week. Stay hydrated, scavs.",
+      "Type": "counter",
+      "CounterKeys": [
+        "UsedDrinks"
+      ],
+      "Unit": "drinks",
+      "UnitSingular": "drink",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "survival",
+        "silly"
+      ]
+    },
+    {
+      "Id": "guncollector",
+      "Emoji": "🔫",
+      "Title": "Gun Collector",
+      "Description": "Most weapons picked up this week. Every gun deserves a home.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Weapons"
+      ],
+      "Unit": "weapons",
+      "UnitSingular": "weapon",
+      "PrizePool": "gear",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "weapons"
+      ]
+    },
+    {
+      "Id": "attachmenthoarder",
+      "Emoji": "🔩",
+      "Title": "Attachment Hoarder",
+      "Description": "Most weapon mods picked up this week. Rails, rails everywhere.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Mods"
+      ],
+      "Unit": "mods",
+      "UnitSingular": "mod",
+      "PrizePool": "gear",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "weapons"
+      ]
+    },
+    {
+      "Id": "ammohoarder",
+      "Emoji": "📦",
+      "Title": "Ammo Hoarder",
+      "Description": "Most ammo picked up this week. You can never have enough.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Ammunitions"
+      ],
+      "Unit": "ammo",
+      "UnitSingular": "ammo",
+      "PrizePool": "ammo",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "ammo"
+      ]
+    },
+    {
+      "Id": "keymaster",
+      "Emoji": "🗝️",
+      "Title": "Keymaster",
+      "Description": "Most keys picked up this week. Jingle jingle.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Keys"
+      ],
+      "Unit": "keys",
+      "UnitSingular": "key",
+      "PrizePool": "valuables",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot"
+      ]
+    },
+    {
+      "Id": "barterhunter",
+      "Emoji": "🧲",
+      "Title": "Barter Hunter",
+      "Description": "Most barter items picked up this week. Flea market fuel.",
+      "Type": "counter",
+      "CounterKeys": [
+        "BartItems"
+      ],
+      "Unit": "barter items",
+      "UnitSingular": "barter item",
+      "PrizePool": "hideout",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot"
+      ]
+    },
+    {
+      "Id": "geargoblin",
+      "Emoji": "🎽",
+      "Title": "Gear Goblin",
+      "Description": "Most armor, rigs and gear picked up this week. Hoard the drip.",
+      "Type": "counter",
+      "CounterKeys": [
+        "Equipments"
+      ],
+      "Unit": "gear pieces",
+      "UnitSingular": "gear piece",
+      "PrizePool": "gear",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot"
+      ]
+    },
+    {
+      "Id": "snackraider",
+      "Emoji": "🍫",
+      "Title": "Snack Raider",
+      "Description": "Most food and drink picked up this week. Tushonka tycoon.",
+      "Type": "counter",
+      "CounterKeys": [
+        "FoodDrinks"
+      ],
+      "Unit": "snacks",
+      "UnitSingular": "snack",
+      "PrizePool": "comfort",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "silly"
+      ]
+    },
+    {
+      "Id": "safecracker",
+      "Emoji": "🔐",
+      "Title": "Safe Cracker",
+      "Description": "Most safes looted this week. Rare, so every one counts.",
+      "Type": "counter",
+      "CounterKeys": [
+        "SafeLooted"
+      ],
+      "Unit": "safes",
+      "UnitSingular": "safe",
+      "PrizePool": "valuables",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "silly",
+        "rare"
+      ]
+    },
+    {
+      "Id": "lockpicker",
+      "Emoji": "🪛",
+      "Title": "Lockpicker",
+      "Description": "Most locked containers opened this week. Keys? Where we're going we don't need keys.",
+      "Type": "counter",
+      "CounterKeys": [
+        "LockableContainers"
+      ],
+      "Unit": "containers",
+      "UnitSingular": "container",
+      "PrizePool": "valuables",
+      "MinScore": 1,
+      "ScoreDivisor": 1,
+      "Metric": "",
+      "LowerIsBetter": false,
+      "MinRaidSeconds": 120,
+      "MaxScore": 0,
+      "Enabled": true,
+      "Tags": [
+        "loot",
+        "rare"
+      ]
     }
   ],
   "PrizePools": {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+- The mod now adds the `OnlyTags` / `ExcludeTags` settings to an older `config.json` by itself (two empty lines under `ContestsPerWeek`, nothing else touched, one-time backup `config.json.bak-before-tags`). Nobody has to edit anything.
+
+## 1.3.0
+- New: 25 more contests (24 on, Medic! off). Weapons (Rifleman, Carbine Club, Sniper's Nest, Suppression Fire, Thumper), targets (Fresh Meat, Sweat Slayer), combat (Damage Dealer, Sharpshooter, Medic!, Bleeding Heart, Human Punching Bag, Concussed, Limb Loss), movement and survival (Marathon, Hydration Hero) and loot (Gun Collector, Attachment Hoarder, Ammo Hoarder, Keymaster, Barter Hunter, Gear Goblin, Snack Raider, Safe Cracker, Lockpicker).
+- New: tags and `OnlyTags` / `ExcludeTags`. Keep the weapon and ammo contests and drop the silly ones with `"ExcludeTags": ["silly"]`. Empty by default.
+- The new contests are built in: updating the DLL alone adds them (in memory). Your `config.json` keeps all your own settings. A config entry with the same `Id` overrides the built-in one.
+- No behavior change for existing contests, prizes, caps, goals or Discord posts.
+
 ## 1.2.1
 - New: `CountScavRaids` (default `false`). Scav raids no longer count for any contest (loot value, longest shot, rampage, fastest extract, pacifist), because a scav brings nothing in and so even its own starting gear counts as loot. Set it to `true` for a special event. A line in the server log says when a scav raid was skipped.
 - Updating from 1.2.0: copy only `GoobsGauntlet.Server.dll` over the old one and keep your own `config.json` (the zip contains a stock config that would overwrite yours). Missing settings use their defaults.
