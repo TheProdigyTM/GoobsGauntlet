@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.3.1
+- One zip for everyone: the zip now holds only the DLL. The stock config (all 53 contests) is built into the DLL and written out on first start when there is no `config.json`, so new installs and updates use the same download and your config is never overwritten.
 - The mod now adds the `OnlyTags` / `ExcludeTags` settings to an older `config.json` by itself (two empty lines under `ContestsPerWeek`, nothing else touched, one-time backup `config.json.bak-before-tags`). Nobody has to edit anything.
 
 ## 1.3.0

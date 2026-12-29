@@ -40,9 +40,11 @@
 
   <ItemGroup>
     <None Include="config\config.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('config\config.json')" />
+    <!-- The stock config is built into the DLL, so a DLL-only zip is a complete install (written out on first start if there is no config.json). -->
+    <EmbeddedResource Include="config\config.json" LogicalName="GoobsGauntlet.default-config.json" Condition="Exists('config\config.json')" />
   </ItemGroup>
 
-  <!-- Builds a clean zip (DLL + default config) inside Server\bin. Nothing is copied into any game folder. -->
+  <!-- Builds a clean zip (just the DLL: the default config is built in and never overwrites yours) inside Server\bin. Nothing is copied into any game folder. -->
   <Target Name="PackageZip" AfterTargets="Build">
     <PropertyGroup>
       <ZipFilePath>$(ProjectDir)bin\GoobsGauntlet.zip</ZipFilePath>
@@ -50,9 +52,8 @@
     </PropertyGroup>
     <RemoveDir Directories="$(TempPackageDir)" />
     <MakeDir Directories="$(ProjectDir)bin" />
-    <MakeDir Directories="$(TempPackageDir)\SPT_Runtime\user\mods\GoobsGauntlet\config" />
+    <MakeDir Directories="$(TempPackageDir)\SPT_Runtime\user\mods\GoobsGauntlet" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TempPackageDir)\SPT_Runtime\user\mods\GoobsGauntlet" />
-    <Copy SourceFiles="$(ProjectDir)config\config.json" DestinationFolder="$(TempPackageDir)\SPT_Runtime\user\mods\GoobsGauntlet\config" Condition="Exists('$(ProjectDir)config\config.json')" />
     <ZipDirectory SourceDirectory="$(TempPackageDir)" DestinationFile="$(ZipFilePath)" Overwrite="true" />
     <RemoveDir Directories="$(TempPackageDir)" />
     <Message Text="--- Goob's Gauntlet packaged at: $(ZipFilePath) ---" Importance="high" />

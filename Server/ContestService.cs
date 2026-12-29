@@ -123,7 +123,14 @@ public sealed class ContestService(
 
         if (!File.Exists(cfgPath))
         {
-            File.WriteAllText(cfgPath, JsonSerializer.Serialize(new ContestConfig(), WriteOpts));
+            string? stock = null;
+            try
+            {
+                using var rs = typeof(Plugin).Assembly.GetManifestResourceStream("GoobsGauntlet.default-config.json");
+                if (rs != null) { using var sr = new StreamReader(rs); stock = sr.ReadToEnd(); }
+            }
+            catch { /* fall back to the code defaults below */ }
+            File.WriteAllText(cfgPath, stock ?? JsonSerializer.Serialize(new ContestConfig(), WriteOpts));
             logger.Info("[GoobsGauntlet] Wrote a default config.json (DryRun is ON, nothing gets mailed until you turn it off).");
         }
         AddMissingSettings(cfgPath);
